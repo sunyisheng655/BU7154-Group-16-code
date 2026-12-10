@@ -1,0 +1,129 @@
+{
+  "seed": "BU7154G16",
+  "input_rows": {
+    "WaterFilters": 20000,
+    "IceMakers": 20000
+  },
+  "steps": [
+    {
+      "step": "duplicate: same user, product and text",
+      "sub_category": "WaterFilters",
+      "dropped": 12
+    },
+    {
+      "step": "duplicate: same user, product and text",
+      "sub_category": "IceMakers",
+      "dropped": 49
+    },
+    {
+      "step": "empty text after removing HTML",
+      "sub_category": "WaterFilters",
+      "dropped": 0
+    },
+    {
+      "step": "empty text after removing HTML",
+      "sub_category": "IceMakers",
+      "dropped": 0
+    },
+    {
+      "step": "mostly non-Latin script (non-English)",
+      "sub_category": "WaterFilters",
+      "dropped": 0
+    },
+    {
+      "step": "mostly non-Latin script (non-English)",
+      "sub_category": "IceMakers",
+      "dropped": 0
+    },
+    {
+      "step": "off_type: filter housing / bypass part",
+      "sub_category": "WaterFilters",
+      "dropped": 38
+    },
+    {
+      "step": "off_type: filter housing / bypass part",
+      "sub_category": "IceMakers",
+      "dropped": 0
+    },
+    {
+      "step": "off_type: non-refrigerator water filtration",
+      "sub_category": "WaterFilters",
+      "dropped": 70
+    },
+    {
+      "step": "off_type: non-refrigerator water filtration",
+      "sub_category": "IceMakers",
+      "dropped": 0
+    },
+    {
+      "step": "off_type: not a water filter",
+      "sub_category": "WaterFilters",
+      "dropped": 530
+    },
+    {
+      "step": "off_type: not a water filter",
+      "sub_category": "IceMakers",
+      "dropped": 0
+    },
+    {
+      "step": "off_type: not an ice maker",
+      "sub_category": "WaterFilters",
+      "dropped": 0
+    },
+    {
+      "step": "off_type: not an ice maker",
+      "sub_category": "IceMakers",
+      "dropped": 55
+    }
+  ],
+  "p90": {
+    "WaterFilters": 1.0,
+    "IceMakers": 3.0
+  },
+  "final": {
+    "WaterFilters": {
+      "final_rows": 19350,
+      "products": 1822,
+      "zero_vote_share": 0.8702,
+      "mean_votes": 0.706,
+      "var_votes": 36.7,
+      "highly_helpful_share": 0.1298,
+      "highly_helpful_strict_share": 0.0568,
+      "no_arousal_words": 985,
+      "median_words": 12.0,
+      "compat_info_any_share": 0.2443,
+      "usage_time_any_share": 0.0687,
+      "comparison_any_share": 0.0849,
+      "corr_log_length": {
+        "compat_info": -0.186,
+        "usage_time": -0.002,
+        "comparison": 0.015
+      }
+    },
+    "IceMakers": {
+      "final_rows": 19896,
+      "products": 1143,
+      "zero_vote_share": 0.6829,
+      "mean_votes": 1.815,
+      "var_votes": 320.1,
+      "highly_helpful_share": 0.1037,
+      "highly_helpful_strict_share": 0.0765,
+      "no_arousal_words": 411,
+      "median_words": 28.0,
+      "compat_info_any_share": 0.0259,
+      "usage_time_any_share": 0.2564,
+      "comparison_any_share": 0.034,
+      "corr_log_length": {
+        "compat_info": -0.052,
+        "usage_time": -0.133,
+        "comparison": -0.022
+      }
+    }
+  },
+  "age_reference_date": "2023-09-07",
+  "tools": {
+    "pandas": "3.1.2",
+    "vaderSentiment": "VADER compound",
+    "lexicon": "Warriner_VAD_Lexicon.xlsx"
+  }
+}

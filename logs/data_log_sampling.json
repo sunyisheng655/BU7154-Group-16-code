@@ -1,0 +1,31 @@
+{
+  "run_utc": "2026-12-10T23:12:04+00:00",
+  "seed": "BU7154G16",
+  "sample_size": 20000,
+  "meta_file": "meta_Appliances.jsonl",
+  "meta_bytes": 285298475,
+  "review_file": "Appliances.jsonl",
+  "review_bytes": 929451412,
+  "total_reviews_in_file": 2128605,
+  "sampling_note": "Sampling frame = metadata leaf category; usable filter applied before sampling.",
+  "sub_categories": {
+    "WaterFilters": {
+      "products_in_meta": 5897,
+      "reviews_in_frame": 328861,
+      "usable": 328749,
+      "sample": 20000,
+      "zero_vote_share": 0.8697,
+      "category_path": "Appliances > Parts & Accessories > Refrigerator Parts & Accessories > Water Filters",
+      "product_type": "search"
+    },
+    "IceMakers": {
+      "products_in_meta": 1772,
+      "reviews_in_frame": 105100,
+      "usable": 104939,
+      "sample": 20000,
+      "zero_vote_share": 0.6831,
+      "category_path": "Appliances > Refrigerators, Freezers & Ice Makers > Ice Makers",
+      "product_type": "experience"
+    }
+  }
+}

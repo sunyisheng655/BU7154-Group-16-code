@@ -1,0 +1,6 @@
+# Data are not shared on GitHub (size and Amazon Reviews 2023 terms); see README
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

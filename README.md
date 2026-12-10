@@ -1,0 +1,89 @@
+# BU7154 Group 16 code — What makes an Amazon review helpful?
+
+Code and execution evidence for the BU7154 (Foundations of Business Analytics) group project, Trinity Business School, 2026/27.
+
+**Question.** Which reviews will shoppers find helpful *before* the reviews have any votes, and does this depend on product type and rating extremity?
+**Data.** Amazon Reviews 2023 (McAuley Lab, UC San Diego), category *Appliances*. Two sub-categories as product types (Nelson, 1970):
+
+| Sub-category (metadata leaf) | Product type | Reviews in frame | Sample | After cleaning |
+|---|---|---:|---:|---:|
+| Refrigerator Parts & Accessories > **Water Filters** | search good | 328,861 | 20,000 | 19,350 |
+| Refrigerators, Freezers & Ice Makers > **Ice Makers** | experience good | 105,100 | 20,000 | 19,896 |
+
+Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-identical files (SHA-256 prefixes: Water Filters `4e47748a415566c3`, Ice Makers `c6be3335dc47773d`).
+
+## Research questions
+- **RQ1** Which features visible when a review is posted are associated with helpful votes?
+- **RQ2** Are extreme and negative reviews more helpful, and does this differ between search and experience goods?
+- **RQ3** Controlling for length, does specific content (compatibility info, time-in-use info, comparisons) add explanatory power, and differently by product type?
+
+## Pipeline
+
+| Step | Script | What it does | Outputs |
+|---|---|---|---|
+| 01 | `01_profile_subcategories.py` | Compares candidate Appliances sub-categories (review counts, zero votes, P90, search/experience cue words) to justify the choice | console |
+| 02 | `02_sample_subcategories.py` | Reservoir sampling (Vitter, 1985), 20,000 usable reviews per sub-category + 200-review pilot files | `data/samples/`, `logs/data_log_sampling.json` |
+| 03 | `03_check_sample.py` | Sample check: votes, P90, length, duplicates, rough off-type flags | console |
+| 04 | `04_clean_features.py` | Cleaning (duplicates, HTML, non-English, off-type products) and all features: length, extremity, negative, verified, image, age, VADER sentiment, Warriner arousal, text variables, highly-helpful labels | `data/cleaned/`, `logs/cleaning_log.json` |
+| 05 | `05_descriptives.py` | Table 1, Figures 1–4 | `results/table1_*`, `figures/fig1–4` |
+| 06 | `06_model_prep.py` | Correlations and VIF | `results/table2_*` |
+| 07 | `07_count_models.py` | RQ1: Poisson vs Negative Binomial per sub-category; AIC/BIC; observed vs predicted zeros; IRR with product-clustered 95% CIs | `results/table3_*`, `table4_*` |
+| 08 | `08_pooled_interactions.py` | RQ2: pooled NB with `experience` × extremity / negative / length | `results/table5_*`, `figures/fig5_*` |
+| 09 | `09_logistic.py` | Robustness: logistic for ≥ P90 ("highly helpful"), OR, test AUC vs length-only; strict > P90 for Water Filters | `results/table6_*`, `table7_*` |
+| 10 | `10_text_variables.py` | RQ3: text variables added to NB (AIC, LR test); pooled `experience` interactions | `results/table8_*`, `figures/fig6_*` |
+| 11 | `11_type_coding_agreement.py` | Product-type evidence: % agreement and Cohen's kappa between two independent coders on 30 pilot reviews | `results/type_coding_agreement.csv` |
+
+Shared settings and helpers (paths, seed, predictor list, model-data preparation, NB fitting) are in `common.py`.
+
+### Modelling decisions (also documented in each script)
+- **Zero-vote and unverified reviews are kept.** Sampling happens after the course's "usable" filter only.
+- **Predictors (RQ1):** `log_length`, `extremity` (|rating − 3|), `negative` (1–2 stars), `verified`, `has_image`, `age_years`, `sentiment` (VADER), `arousal` (Warriner) + `arousal_missing`.
+  - `rating` is excluded because r = −0.94 with `negative`.
+  - All VIF values are below 1.7.
+- **Missing arousal** (reviews with no lexicon word: 985 water filters, 411 ice makers): filled with the sub-category mean, and a dummy is added.
+- **Standardisation:** continuous predictors are z-scored within each sub-category. In the pooled models they are z-scored on the pooled data.
+- **Negative Binomial (NB2):**
+  - started from the Poisson estimates, because default start values diverge on these heavy-tailed counts;
+  - convergence is checked, and the script raises an error if it fails;
+  - standard errors are clustered by product (`parent_asin`).
+- **Highly helpful:** at or above the sub-category's 90th percentile of votes.
+  - The threshold is 1 vote for water filters (13.0% positive) and 3 votes for ice makers (10.4%).
+  - Because the water-filter label then equals "any vote", a stricter > P90 label is also reported.
+- **Logistic split:** 70/30 stratified train/test, `random_state = 16`.
+- **Text variables:** counts per 100 words, defined before modelling (`[H]` = direction expected from literature, `[E]` = exploratory):
+  - `compat_info` [H]
+  - `usage_time` [H]
+  - `comparison` [E]
+
+## How to run
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Put the input files in `data/raw/` (not on GitHub):
+- `Appliances.jsonl` and `meta_Appliances.jsonl`, from https://amazon-reviews-2023.github.io/ (decompress the `.gz` files, or keep `.jsonl.gz`; the scripts read both).
+- `Warriner_VAD_Lexicon.xlsx`, the course copy of Warriner et al. (2013).
+
+```bash
+python run_all.py --full   # steps 02–11: re-sample, clean, analyse (a few minutes)
+python run_all.py          # steps 05–11 only, from data/cleaned/Group16_features.csv
+```
+
+Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib, vaderSentiment.
+
+## What is (not) in this repository
+- **Included:** code, logs (`logs/`), result tables (`results/`) and figures (`figures/`).
+- **Not included:** review data (raw files, samples, the feature table) and the lexicon, which are under `data/` and excluded by `.gitignore`. This keeps the repository small and respects the dataset's terms. Anyone can regenerate them with the steps above.
+- **Product-type coding:** `11_type_coding_agreement.py` first writes `data/type_coding_template.csv`. The two coders fill it in independently and save it as `data/type_coding.csv`, then the script is run again.
+
+## Interpretation notes
+- The models describe **associations**, not causal effects. Helpful votes also depend on exposure, which is not observed.
+- `age_years` is a historical exposure control. It is not available for a newly posted review.
+- The two sub-categories also differ in price (median about $25 vs $170), review length and review age, so a sub-category difference is not *only* a search/experience difference.
+
+## Team
+Group 16: Sun Yisheng, Li Shuangjun, Ma Wenyi, Amanda Elizabeth (surname to be confirmed), Prachi Mawandia.
+
+AI use: generative AI (Claude) helped write and test this code; all outputs were run and checked by the team. See the AI-use statement in the report appendix.
