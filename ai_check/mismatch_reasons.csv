@@ -1,0 +1,4 @@
+review_row,sub_category,real_star,ai_star,ai_sentiment,likely_reason,read_by
+642187,PortableWashers,5,1,negative,"wrong star clicked: whole text is a complaint (""definitely a dud purchase"", could not return)",Claude draft - team to confirm
+564465,IceMakers,4,2,negative,"single-attribute complaint in a very short review (ice slower than advertised); rest not stated",Claude draft - team to confirm
+671683,IceMakers,4,2,negative,"mixed / later update: long praise, then title says the unit 'betrayed' the writer",Claude draft - team to confirm

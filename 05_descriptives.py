@@ -36,6 +36,8 @@ def table1(df):
             "arousal_mean": s.arousal.mean(), "arousal_missing": s.arousal.isna().sum(),
             "compat_info_any": s.compat_info_any.mean(), "usage_time_any": s.usage_time_any.mean(),
             "comparison_any": s.comparison_any.mean(),
+            "emotion_intensity_mean": s.emotion_intensity.mean(), "contradiction_share": s.contradiction.mean(),
+            "pos_star_neg_text_share": s.pos_star_neg_text.mean(), "neg_star_pos_text_share": s.neg_star_pos_text.mean(),
         })
     t = pd.DataFrame(rows).set_index("sub_category").T
     t.to_csv(RESULTS / "table1_descriptives.csv")
@@ -43,21 +45,22 @@ def table1(df):
 
 
 def bars(ax, cats, series, ylabel, pct=True):
-    x = np.arange(len(cats)); w = 0.38
+    x = np.arange(len(cats)); k = len(LABELS); w = 0.84 / k
     for i, lab in enumerate(LABELS):
         v = series[lab]
-        ax.bar(x + (i - 0.5) * (w + 0.02), v, w, color=COLORS[lab], label=NICE[lab])
+        ax.bar(x + (i - (k - 1) / 2) * w, v, w * 0.92, color=COLORS[lab], label=NICE[lab])
     ax.set_xticks(x, cats)
     ax.set_ylabel(ylabel)
     ax.grid(axis="y", color="#e5e5e5", linewidth=0.8); ax.set_axisbelow(True)
     if pct:
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, fontsize=8)
 
 
 def save(fig, name, caption):
-    fig.text(0.01, 0.01, caption, fontsize=8, color="#666666")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    import textwrap
+    fig.text(0.01, 0.01, "\n".join(textwrap.wrap(caption, 115)), fontsize=7.5, color="#666666")
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIGURES / name, dpi=200)
     plt.close(fig)
 
@@ -65,7 +68,7 @@ def save(fig, name, caption):
 def main():
     df = load_features()
     n = {lab: (df.sub_category == lab).sum() for lab in LABELS}
-    note = f"Random samples after cleaning, seed BU7154G16: Water Filters n={n['WaterFilters']:,}, Ice Makers n={n['IceMakers']:,}."
+    note = "Random samples after cleaning, seed BU7154G16: " + ", ".join(f"{NICE[l].split(' (')[0]} n={n[l]:,}" for l in LABELS) + "."
     print(table1(df).round(3).to_string())
 
     # Fig 1: helpful-vote distribution (share of reviews), 10+ grouped
@@ -74,7 +77,7 @@ def main():
     for lab in LABELS:
         v = df.loc[df.sub_category == lab, "helpful_vote"].clip(upper=10)
         ser[lab] = v.value_counts(normalize=True).reindex(range(11), fill_value=0).values
-    fig, ax = plt.subplots(figsize=(7.5, 4))
+    fig, ax = plt.subplots(figsize=(8, 4.2))
     bars(ax, cats, ser, "Share of reviews")
     ax.set_xlabel("Helpful votes per review")
     ax.set_title("Fig 1. Distribution of helpful votes", loc="left")
@@ -84,7 +87,7 @@ def main():
     cats = ["1", "2", "3", "4", "5"]
     ser = {lab: df[df.sub_category == lab].rating.value_counts(normalize=True).reindex([1., 2., 3., 4., 5.], fill_value=0).values
            for lab in LABELS}
-    fig, ax = plt.subplots(figsize=(6.5, 4))
+    fig, ax = plt.subplots(figsize=(7, 4.2))
     bars(ax, cats, ser, "Share of reviews")
     ax.set_xlabel("Star rating")
     ax.set_title("Fig 2. Star-rating distribution", loc="left")
@@ -93,7 +96,7 @@ def main():
     # Fig 3: share with at least one vote, by star rating
     ser = {lab: df[df.sub_category == lab].groupby("rating").helpful_vote.apply(lambda v: (v > 0).mean())
            .reindex([1., 2., 3., 4., 5.]).values for lab in LABELS}
-    fig, ax = plt.subplots(figsize=(6.5, 4))
+    fig, ax = plt.subplots(figsize=(7, 4.2))
     bars(ax, cats, ser, "Reviews with at least one helpful vote")
     ax.set_xlabel("Star rating")
     ax.set_title("Fig 3. Share of reviews with at least one helpful vote, by star rating", loc="left", fontsize=10)
@@ -104,7 +107,7 @@ def main():
     df["length_band"] = pd.cut(df.word_count, bins, labels=cats)
     ser = {lab: df[df.sub_category == lab].groupby("length_band", observed=False).helpful_vote.apply(lambda v: (v > 0).mean())
            .reindex(cats).values for lab in LABELS}
-    fig, ax = plt.subplots(figsize=(6.5, 4))
+    fig, ax = plt.subplots(figsize=(7, 4.2))
     bars(ax, cats, ser, "Reviews with at least one helpful vote")
     ax.set_xlabel("Review length (words)")
     ax.set_title("Fig 4. Share of reviews with at least one helpful vote, by review length", loc="left", fontsize=10)

@@ -52,7 +52,7 @@ def main():
     print(sub.assign(sig=sub.p_value.map(stars)).round(4).to_string(index=False))
 
     pooled = prepare(load_features(), pooled=True).reset_index(drop=True)
-    f = (BASE + " + " + " + ".join(TXT) + " + experience + "
+    f = (BASE + " + " + " + ".join(TXT) + " + C(sub_category) + "
          + " + ".join(f"experience:{v}" for v in TXT) + " + experience:log_length_z")
     mp = nb(f, pooled)
     tp = ratio_table(mp, "NB pooled + text interactions")
@@ -62,13 +62,13 @@ def main():
 
     # Fig 6: IRR (95% CI) of each text variable by sub-category
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(6.5, 4))
+    fig, ax = plt.subplots(figsize=(7, 4.6))
     names = {"compat_info_per100_z": "Compatibility info", "usage_time_per100_z": "Time-in-use info",
              "comparison_per100_z": "Comparison"}
     y = np.arange(len(TXT))
     for i, lab in enumerate(LABELS):
         d = sub[sub.sub_category == lab].set_index("term").loc[TXT]
-        yy = y + (i - 0.5) * 0.3
+        yy = y + (i - (len(LABELS) - 1) / 2) * 0.18
         ax.errorbar(d.IRR, yy, xerr=[d.IRR - d.ci_low, d.ci_high - d.IRR], fmt="o", color=COLORS[lab],
                     markersize=7, capsize=3, linewidth=1.5, label=NICE[lab])
     ax.axvline(1, color="#999999", linewidth=1, linestyle="--")

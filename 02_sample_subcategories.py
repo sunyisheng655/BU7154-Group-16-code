@@ -1,4 +1,4 @@
-"""Reproducible 20,000-review samples for two Appliances sub-categories (BU7154 Group 16).
+"""Reproducible 20,000-review samples for four Appliances sub-categories (BU7154 Group 16).
 
 Replaces Notebook Cell 3/4 when the sampling frame is a metadata leaf category instead of a
 whole Amazon category file. Works locally or in Colab; accepts .jsonl or .jsonl.gz.
@@ -16,8 +16,11 @@ from common import META_FILE, REVIEW_FILE, SAMPLES, LOGS
 FRAMES = {
     "WaterFilters": "Appliances > Parts & Accessories > Refrigerator Parts & Accessories > Water Filters",
     "IceMakers": "Appliances > Refrigerators, Freezers & Ice Makers > Ice Makers",
+    # added 2026-12-13 (second search / experience pair); each label has its own RNG, so the first two samples are unchanged
+    "DryerParts": "Appliances > Parts & Accessories > Dryer Parts & Accessories > Replacement Parts",
+    "PortableWashers": "Appliances > Laundry Appliances > Washers & Dryers > Portable Washers",
 }
-PRODUCT_TYPE = {"WaterFilters": "search", "IceMakers": "experience"}
+PRODUCT_TYPE = {"WaterFilters": "search", "IceMakers": "experience", "DryerParts": "search", "PortableWashers": "experience"}
 REQUIRED = ["user_id", "parent_asin", "rating", "title", "text", "helpful_vote", "timestamp"]
 COLS = ["review_row", "sub_category", "product_type", "parent_asin", "asin", "user_id", "rating",
         "title", "text", "helpful_vote", "verified_purchase", "n_images", "timestamp", "sampling_seed"]

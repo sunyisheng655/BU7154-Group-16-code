@@ -1,4 +1,4 @@
-"""Clean the two 20,000-review samples and build the model features (BU7154 Group 16).
+"""Clean the four 20,000-review samples and build the model features (BU7154 Group 16).
 
     python 04_clean_features.py                  # defaults: data/samples, data/raw, data/cleaned
 
@@ -18,10 +18,9 @@ import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import SAMPLES, META_FILE, LEXICON as LEX, CLEANED, LOGS
+from common import SAMPLES, META_FILE, LEXICON as LEX, CLEANED, LOGS, LABELS, EXPERIENCE
 
 SAMPLE_DIR, META, LEXICON, OUT = (sys.argv[1:5] if len(sys.argv) > 4 else (str(SAMPLES), str(META_FILE), str(LEX), str(CLEANED)))
-LABELS = ["WaterFilters", "IceMakers"]
 SEED = "BU7154G16"
 
 # ---- off-type product rules (decided 2026-12-10 after reading product titles in the sample) ----
@@ -31,6 +30,15 @@ WF_NON_FRIDGE = r"pitcher|reverse osmosis|\bro\b|under ?sink|whole house|faucet|
 WF_PARTS = r"housing|bypass (cap|plug|plu)"
 # Ice Makers frame = ice-making appliances; drop items that are not ice makers at all.
 IM_OFF = r"scoop holder"
+# Dryer Parts frame (added 2026-12-13) = model-specific replacement parts for laundry / dish appliances.
+# Drop generic accessories (covers, anti-vibration pads, cleaning brushes, ducting) and titles with no part signal.
+DP_ACCESSORY = (r"stove ?(cover|protector|guard)|stoveguard|\bcovers?\b|anti[- ]?vibration|foot pads|vibration pads"
+                r"|clean(ing|er) kit|vent (cleaner|brush)|lint (remover|brush)|\bbrush\b|flexible (vinyl|foil) duct|wrench")
+DP_PART = (r"replac|\bparts?\b|\bfits?\b|compatible|\boem\b|genuine|\b[a-z]*\d{4,}[a-z]*\b|element|fuse|thermostat|belt|pulley"
+           r"|roller|switch|valve|igniter|motor|timer|seal|gasket|bearing|hinge|knob|assembly|sensor|\bcord\b")
+# Portable Washers frame (added 2026-12-13) = portable / compact washing machines (incl. manual and twin-tub).
+PW_WASHER = r"wash|laundry|spin extractor|twin tub|equator"
+PW_ACCESSORY = r"\bcovers?\b|vent cleaner|lint brush"
 
 
 def off_type(label, title):
@@ -45,8 +53,22 @@ def off_type(label, title):
         if re.search(WF_PARTS, t):
             return "off_type: filter housing / bypass part"
         return ""
-    if "ice" not in t or re.search(IM_OFF, t):
-        return "off_type: not an ice maker"
+    if label == "IceMakers":
+        if "ice" not in t or re.search(IM_OFF, t):
+            return "off_type: not an ice maker"
+        return ""
+    if label == "DryerParts":
+        if re.search(DP_ACCESSORY, t):
+            return "off_type: accessory, not a replacement part"
+        if not re.search(DP_PART, t):
+            return "off_type: no replacement-part signal in title"
+        return ""
+    if label == "PortableWashers":
+        if not re.search(PW_WASHER, t):
+            return "off_type: not a portable washer"
+        if re.search(PW_ACCESSORY, t):
+            return "off_type: washer accessory"
+        return ""
     return ""
 
 
@@ -137,7 +159,12 @@ def main():
     a = df["text"].map(arousal)
     df["arousal"] = a.map(lambda x: x[0])
     df["n_arousal_words"] = a.map(lambda x: x[1])
-    df["experience"] = (df["sub_category"] == "IceMakers").astype(int)
+    df["experience"] = df["sub_category"].isin(EXPERIENCE).astype(int)
+    # RQ4 (added 2026-12-13): emotional intensity and rating-text contradiction (VADER, thresholds fixed before modelling)
+    df["emotion_intensity"] = df["sentiment"].abs()
+    df["pos_star_neg_text"] = ((df["rating"] >= 4) & (df["sentiment"] <= -0.5)).astype(int)
+    df["neg_star_pos_text"] = ((df["rating"] <= 2) & (df["sentiment"] >= 0.5)).astype(int)
+    df["contradiction"] = df["pos_star_neg_text"] | df["neg_star_pos_text"]
     full = (df["title"] + " " + df["text"]).str.lower()
     for k, pat in TEXT_VARS.items():
         n = full.map(lambda s: len(re.findall(pat, s)))
@@ -156,7 +183,8 @@ def main():
     cols = ["review_row", "sub_category", "product_type", "experience", "parent_asin", "product_title", "user_id",
             "review_date", "title", "text", "helpful_vote", "highly_helpful", "highly_helpful_strict", "p90_threshold",
             "word_count", "log_length", "rating", "extremity", "negative", "verified", "has_image", "age_years",
-            "sentiment", "arousal", "n_arousal_words"] + [c for c in df.columns if c.endswith(("_n", "_per100", "_any"))]
+            "sentiment", "arousal", "n_arousal_words", "emotion_intensity", "pos_star_neg_text", "neg_star_pos_text",
+            "contradiction"] + [c for c in df.columns if c.endswith(("_n", "_per100", "_any"))]
     df[cols].to_csv(f"{OUT}/Group16_features.csv", index=False, encoding="utf-8-sig")
     pd.concat(excluded, ignore_index=True).to_csv(f"{OUT}/excluded_reviews.csv", index=False, encoding="utf-8-sig")
 
@@ -177,6 +205,7 @@ def main():
                    "highly_helpful_share": round(s.highly_helpful.mean(), 4),
                    "highly_helpful_strict_share": round(s.highly_helpful_strict.mean(), 4),
                    "no_arousal_words": int(s.arousal.isna().sum()),
+                   "contradiction_share": round(s.contradiction.mean(), 4),
                    "median_words": float(s.word_count.median()),
                    **{f"{k}_any_share": round(s[f"{k}_any"].mean(), 4) for k in TEXT_VARS},
                    "corr_log_length": {k: round(s[f"{k}_per100"].corr(s.log_length), 3) for k in TEXT_VARS}}

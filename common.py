@@ -20,11 +20,15 @@ LEXICON = RAW / "Warriner_VAD_Lexicon.xlsx"
 
 SEED = "BU7154G16"
 RANDOM_STATE = 16
-LABELS = ["WaterFilters", "IceMakers"]
-NICE = {"WaterFilters": "Water Filters (search)", "IceMakers": "Ice Makers (experience)"}
-COLORS = {"WaterFilters": "#257de0", "IceMakers": "#f47230"}
+# Two search goods (blue family) and two experience goods (orange family); order = search, experience, search, experience
+LABELS = ["WaterFilters", "IceMakers", "DryerParts", "PortableWashers"]
+SEARCH = ["WaterFilters", "DryerParts"]
+EXPERIENCE = ["IceMakers", "PortableWashers"]
+NICE = {"WaterFilters": "Water Filters (search)", "IceMakers": "Ice Makers (experience)",
+        "DryerParts": "Dryer Parts (search)", "PortableWashers": "Portable Washers (experience)"}
+COLORS = {"WaterFilters": "#257de0", "IceMakers": "#f47230", "DryerParts": "#103f7a", "PortableWashers": "#9c3a0c"}
 
-CONTINUOUS = ["log_length", "age_years", "sentiment", "arousal"]
+CONTINUOUS = ["log_length", "age_years", "sentiment", "arousal", "emotion_intensity"]
 TEXT_VARS = ["compat_info_per100", "usage_time_per100", "comparison_per100"]
 # RQ1 predictors (rating is left out: r = -0.94 with `negative`; extremity + negative encode it)
 PREDICTORS = ["log_length_z", "extremity", "negative", "verified", "has_image",

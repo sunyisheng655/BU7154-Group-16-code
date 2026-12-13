@@ -11,7 +11,10 @@ results/type_coding_agreement.csv. Review text stays in data/ (not on GitHub).
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
-from common import DATA, LABELS, RESULTS, SAMPLES
+from common import DATA, RESULTS, SAMPLES
+
+# The independent S/E/N coding was planned on 10 Dec for the original pair; kept unchanged so finished coding stays valid.
+LABELS = ["WaterFilters", "IceMakers"]
 
 
 def main():

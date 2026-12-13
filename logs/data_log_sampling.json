@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-10T23:12:04+00:00",
+  "run_utc": "2026-12-13T04:32:16+00:00",
   "seed": "BU7154G16",
   "sample_size": 20000,
   "meta_file": "meta_Appliances.jsonl",
@@ -25,6 +25,24 @@
       "sample": 20000,
       "zero_vote_share": 0.6831,
       "category_path": "Appliances > Refrigerators, Freezers & Ice Makers > Ice Makers",
+      "product_type": "experience"
+    },
+    "DryerParts": {
+      "products_in_meta": 13785,
+      "reviews_in_frame": 272509,
+      "usable": 272297,
+      "sample": 20000,
+      "zero_vote_share": 0.8679,
+      "category_path": "Appliances > Parts & Accessories > Dryer Parts & Accessories > Replacement Parts",
+      "product_type": "search"
+    },
+    "PortableWashers": {
+      "products_in_meta": 1274,
+      "reviews_in_frame": 53608,
+      "usable": 53486,
+      "sample": 20000,
+      "zero_vote_share": 0.5455,
+      "category_path": "Appliances > Laundry Appliances > Washers & Dryers > Portable Washers",
       "product_type": "experience"
     }
   }

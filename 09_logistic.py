@@ -39,7 +39,8 @@ def main():
     ors, aucs = [], []
     for lab in LABELS:
         s = df[df.sub_category == lab]
-        outcomes = ["highly_helpful"] + (["highly_helpful_strict"] if lab == "WaterFilters" else [])
+        # where P90 is only 1 vote (Water Filters, Dryer Parts), ">= P90" equals "any vote": add the strict > P90 label
+        outcomes = ["highly_helpful"] + (["highly_helpful_strict"] if s.p90_threshold.iloc[0] <= 1 else [])
         for out in outcomes:
             t, a = run(s, lab, out)
             ors.append(t); aucs.append(a)

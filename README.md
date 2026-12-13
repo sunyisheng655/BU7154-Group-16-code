@@ -3,19 +3,23 @@
 Code and execution evidence for the BU7154 (Foundations of Business Analytics) group project, Trinity Business School, 2026/27.
 
 **Question.** Which reviews will shoppers find helpful *before* the reviews have any votes, and does this depend on product type and rating extremity?
-**Data.** Amazon Reviews 2023 (McAuley Lab, UC San Diego), category *Appliances*. Two sub-categories as product types (Nelson, 1970):
+**Data.** Amazon Reviews 2023 (McAuley Lab, UC San Diego), category *Appliances*. Four sub-categories: two search goods and two experience goods (Nelson, 1970). The second pair was added on 13 Dec 2026 to test whether search/experience differences replicate:
 
 | Sub-category (metadata leaf) | Product type | Reviews in frame | Sample | After cleaning |
 |---|---|---:|---:|---:|
 | Refrigerator Parts & Accessories > **Water Filters** | search good | 328,861 | 20,000 | 19,350 |
 | Refrigerators, Freezers & Ice Makers > **Ice Makers** | experience good | 105,100 | 20,000 | 19,896 |
+| Dryer Parts & Accessories > Replacement Parts (**Dryer Parts**) | search good | 272,509 | 20,000 | 18,259 |
+| Washers & Dryers > **Portable Washers** | experience good | 53,608 | 20,000 | 19,406 |
 
-Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-identical files (SHA-256 prefixes: Water Filters `4e47748a415566c3`, Ice Makers `c6be3335dc47773d`).
+Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-identical files (SHA-256 prefixes: Water Filters `4e47748a415566c3`, Ice Makers `c6be3335dc47773d`, Dryer Parts `6e36a7eaa586fc67`, Portable Washers `535197a8ffea693a`). Each sub-category has its own random-number stream, so adding the second pair left the first two samples unchanged.
 
 ## Research questions
 - **RQ1** Which features visible when a review is posted are associated with helpful votes?
 - **RQ2** Are extreme and negative reviews more helpful, and does this differ between search and experience goods?
 - **RQ3** Controlling for length, does specific content (compatibility info, time-in-use info, comparisons) add explanatory power, and differently by product type?
+- **RQ4** (added 13 Dec) Are highly emotional reviews, or reviews whose text contradicts their star rating, voted differently? How often does the text really contradict the stars, according to an independent AI rater on 200 reviews?
+- **Method question:** which count distribution (Poisson, NB, zero-inflated) and which predictor set fit best by AIC/BIC, and do results depend on how missing values are handled?
 
 ## Pipeline
 
@@ -28,14 +32,21 @@ Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-id
 | 05 | `05_descriptives.py` | Table 1, Figures 1–4 | `results/table1_*`, `figures/fig1–4` |
 | 06 | `06_model_prep.py` | Correlations and VIF | `results/table2_*` |
 | 07 | `07_count_models.py` | RQ1: Poisson vs Negative Binomial per sub-category; AIC/BIC; observed vs predicted zeros; IRR with product-clustered 95% CIs | `results/table3_*`, `table4_*` |
-| 08 | `08_pooled_interactions.py` | RQ2: pooled NB with `experience` × extremity / negative / length | `results/table5_*`, `figures/fig5_*` |
-| 09 | `09_logistic.py` | Robustness: logistic for ≥ P90 ("highly helpful"), OR, test AUC vs length-only; strict > P90 for Water Filters | `results/table6_*`, `table7_*` |
+| 08 | `08_pooled_interactions.py` | RQ2: pooled NB with sub-category fixed effects and `experience` × extremity / negative / length; all four, and each pair separately | `results/table5_*`, `figures/fig5_*` |
+| 09 | `09_logistic.py` | Robustness: logistic for ≥ P90 ("highly helpful"), OR, test AUC vs length-only; strict > P90 where P90 = 1 vote (Water Filters, Dryer Parts) | `results/table6_*`, `table7_*` |
 | 10 | `10_text_variables.py` | RQ3: text variables added to NB (AIC, LR test); pooled `experience` interactions | `results/table8_*`, `figures/fig6_*` |
-| 11 | `11_type_coding_agreement.py` | Product-type evidence: % agreement and Cohen's kappa between two independent coders on 30 pilot reviews | `results/type_coding_agreement.csv` |
+| 11 | `11_type_coding_agreement.py` | Product-type evidence: % agreement and Cohen's kappa between two independent coders on 30 pilot reviews (original pair) | `results/type_coding_agreement.csv` |
+| 12 | `12_model_choice.py` | Distribution choice: Poisson, NB, ZIP, ZINB per sub-category (AIC, BIC, predicted 0–5+ votes); nested predictor sets M1–M7 (AIC, BIC) | `results/table9*`, `table10_*`, `figures/fig7_*` |
+| 13 | `13_missing_values.py` | Missing arousal: who is missing; NB with mean-imputation + dummy vs complete cases vs arousal omitted | `results/table11*` |
+| 14 | `14_emotion_contradiction.py` | RQ4: emotional intensity and rating–text contradiction (VADER), per sub-category and pooled | `results/table12*`, `figures/fig8_*` |
+| 15 | `15_ai_rating_check.py` | RQ4 check: AI rater (blind to stars) vs real stars and vs VADER on 200 pilot reviews | `results/table13*`, `figures/fig9_*`, `ai_check/` |
 
 Shared settings and helpers (paths, seed, predictor list, model-data preparation, NB fitting) are in `common.py`.
 
 ### Modelling decisions (also documented in each script)
+- **Main model:** NB stays the reported model, because its IRRs are easy to read and its fit is close to ZINB.
+  - ZINB wins on AIC and BIC for three of the four sub-categories (Table 9). Its count-part IRRs are in Table 9c as a robustness check.
+  - Poisson is rejected everywhere.
 - **Zero-vote and unverified reviews are kept.** Sampling happens after the course's "usable" filter only.
 - **Predictors (RQ1):** `log_length`, `extremity` (|rating − 3|), `negative` (1–2 stars), `verified`, `has_image`, `age_years`, `sentiment` (VADER), `arousal` (Warriner) + `arousal_missing`.
   - `rating` is excluded because r = −0.94 with `negative`.
@@ -81,7 +92,13 @@ Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib,
 ## Interpretation notes
 - The models describe **associations**, not causal effects. Helpful votes also depend on exposure, which is not observed.
 - `age_years` is a historical exposure control. It is not available for a newly posted review.
-- The two sub-categories also differ in price (median about $25 vs $170), review length and review age, so a sub-category difference is not *only* a search/experience difference.
+- The sub-categories also differ in price (median about $22–25 for the two search goods vs $87–170 for the two experience goods), review length and review age. A sub-category difference is therefore not *only* a search/experience difference. This is why the pooled models use sub-category fixed effects and report each pair separately.
+- A rating–text "contradiction" can be a wrong star click, sarcasm, a complaint about delivery, or a mixed review. It is not evidence of dishonesty. VADER flags many more contradictions than the AI rater confirms (Table 13).
+- The ZINB model for Ice Makers sits at the boundary: there is no zero inflation, and statsmodels warns that it cannot invert the Hessian. NB is the better model there.
+- `ai_check/`:
+  - The AI rater's labels (Claude, blind to the rating) and the prompt used.
+  - Stage-2 reasons for three reviews, drafted by Claude for the team to confirm.
+  - The 200 input texts are not stored in the repository; they are rebuilt from the pilot files.
 
 ## Team
 Group 16: Sun Yisheng, Li Shuangjun, Ma Wenyi, Amanda Elizabeth (surname to be confirmed), Prachi Mawandia.
