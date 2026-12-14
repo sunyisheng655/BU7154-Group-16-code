@@ -83,8 +83,8 @@ def main():
         z = fits["ZINB"]
         ci = z.conf_int()
         zc.append(pd.DataFrame({"sub_category": lab, "term": z.params.index, "coef": z.params.values,
-                                "exp_coef": np.where(z.params.index == "alpha", np.nan, np.exp(z.params.values)), "ci_low": np.exp(ci[0].values),
-                                "ci_high": np.exp(ci[1].values), "p_value": z.pvalues.values,
+                                "exp_coef": np.where(z.params.index == "alpha", np.nan, np.exp(z.params.values)), "ci_low": np.where(z.params.index == "alpha", ci[0].values, np.exp(ci[0].values)),
+                                "ci_high": np.where(z.params.index == "alpha", ci[1].values, np.exp(ci[1].values)), "p_value": z.pvalues.values,
                                 "part": ["inflation (logit: P(always zero))" if t.startswith("inflate_") else
                                          "dispersion" if t == "alpha" else "count (IRR)" for t in z.params.index]}))
         for name, res in fits.items():
