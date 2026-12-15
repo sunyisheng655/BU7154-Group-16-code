@@ -10,6 +10,8 @@
      but is not reported: its truncated-NB dispersion did not converge (alpha ran to ~10^5 for Water
      Filters and became negative for Dryer Parts), because most positive counts are exactly 1.
    ZINB count-part and inflation-part coefficients are saved with SEs clustered by product (Table 9c).
+   Table 9c flags inflation rows whose model is not identified (Ice Makers: inflation collapses to 0,
+   singular Hessian); their SEs/p-values differ across environments and must not be interpreted.
    We compare log-likelihood, number of parameters, AIC and BIC (lower = better), and the predicted
    share of 0, 1, 2, 3, 4 and 5+ votes against the observed share (Fig 7).
 2. Predictor sets (nested NB models), per sub-category, AIC and BIC:
@@ -82,11 +84,19 @@ def main():
         fits = fit_all(s)
         z = fits["ZINB"]
         ci = z.conf_int()
+        # Identification check (reporting only; estimates unchanged). If the inflation part collapses to the
+        # boundary, the Hessian is (near-)singular, the inflation parameters are not identified and their SEs are
+        # numerically unstable (they differ between machines). Flag those rows instead of interpreting them.
+        eig = np.linalg.eigvalsh(-z.model.hessian(z.params.values))
+        degenerate = eig.min() <= 0 or eig.max() / eig.min() > 1e8
+        note = ("not identified: inflation probability ~0 (log-likelihood equals NB), singular Hessian; "
+                "SE/CI/p numerically unstable - do not interpret") if degenerate else ""
         zc.append(pd.DataFrame({"sub_category": lab, "term": z.params.index, "coef": z.params.values,
                                 "exp_coef": np.where(z.params.index == "alpha", np.nan, np.exp(z.params.values)), "ci_low": np.where(z.params.index == "alpha", ci[0].values, np.exp(ci[0].values)),
                                 "ci_high": np.where(z.params.index == "alpha", ci[1].values, np.exp(ci[1].values)), "p_value": z.pvalues.values,
                                 "part": ["inflation (logit: P(always zero))" if t.startswith("inflate_") else
-                                         "dispersion" if t == "alpha" else "count (IRR)" for t in z.params.index]}))
+                                         "dispersion" if t == "alpha" else "count (IRR)" for t in z.params.index],
+                                "note": [note if t.startswith("inflate_") else "" for t in z.params.index]}))
         for name, res in fits.items():
             conv = bool(res.mle_retvals.get("converged", False))
             if not conv:

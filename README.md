@@ -94,7 +94,16 @@ Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib,
 - `age_years` is a historical exposure control. It is not available for a newly posted review.
 - The sub-categories also differ in price (median about $22–25 for the two search goods vs $87–170 for the two experience goods), review length and review age. A sub-category difference is therefore not *only* a search/experience difference. This is why the pooled models use sub-category fixed effects and report each pair separately.
 - A rating–text "contradiction" can be a wrong star click, sarcasm, a complaint about delivery, or a mixed review. It is not evidence of dishonesty. VADER flags many more contradictions than the AI rater confirms (Table 13).
-- The ZINB model for Ice Makers sits at the boundary: there is no zero inflation, and statsmodels warns that it cannot invert the Hessian. NB is the better model there.
+- **Ice Makers ZINB is not identified.**
+  - The inflation part collapses to the boundary: the estimated structural-zero probability is about 0, and the log-likelihood equals NB.
+  - The Hessian is singular (condition number about 3×10⁹), and statsmodels issues a `HessianInversionWarning`.
+  - The four `inflate_*` rows for Ice Makers in Table 9c are flagged in the `note` column. Their SE, CI and p-values are numerically unstable and differ between machines: `inflate_verified` p = 0.032 here and 0.299 in an independent Colab run. Do not interpret them.
+  - The count part (equal to NB) and the log-likelihood, AIC and BIC are unaffected. NB is the preferred model for Ice Makers.
+- **Reproduction check (14–15 Dec 2026).**
+  - Li re-ran the pipeline independently in Google Colab.
+  - Apart from the Ice Makers inflation rows, the results matched to rounding level (about 0.1% in some SEs).
+  - Local environment: Python 3.12.13, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, pandas 3.1.2.
+- **Fixed 14 Dec (Li, `a97ac2f`).** Table 9c had wrongly exponentiated the CI of the dispersion parameter alpha. It is now reported on its raw scale.
 - `ai_check/`:
   - The AI rater's labels (Claude, blind to the rating) and the prompt used.
   - Stage-2 reasons for three reviews, drafted by Claude for the team to confirm.
