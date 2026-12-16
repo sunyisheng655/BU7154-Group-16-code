@@ -1,6 +1,6 @@
 # Two-category analysis: Appliances (search) vs Musical Instruments (experience)
 
-This folder is the **main analysis in the report** (Sections 4–5.7). The sub-category pipeline in the repository root (scripts 01–15) is the within-Appliances replication reported in Section 5.8.
+This folder is the **main analysis in the report** (Sections 4–5.7). The sub-category pipeline in the repository root (scripts 01–15) is the analysis of variation within search goods (four Appliances sub-categories) reported in Section 5.8.
 
 | File | What it is |
 |---|---|

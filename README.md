@@ -21,7 +21,9 @@ Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-id
   - a local runner;
   - result tables;
   - a full reproduction check: all model outputs match, and 73 of 73 quoted descriptive numbers are confirmed.
-- **Within-category replication (report Section 5.8): four Appliances sub-categories.** Everything below this section is this design: scripts 01–15, `results/`, `figures/`, `ai_check/`.
+- **Variation within search goods (report Section 5.8): four Appliances sub-categories.** Everything below this section is this design: scripts 01–15, `results/`, `figures/`, `ai_check/`.
+  - Following the module leader's feedback (16 Dec 2026), the report presents these as **variation within one search category**: replacement parts (Water Filters, Dryer Parts) vs whole appliances (Ice Makers, Portable Washers). They are not extra search or experience categories.
+  - The code below keeps its original variable name `experience` (= whole appliance). Read "experience good" in this design as "whole appliance, with some experience attributes".
 
 ## Research questions
 - **RQ1** Which features visible when a review is posted are associated with helpful votes?
