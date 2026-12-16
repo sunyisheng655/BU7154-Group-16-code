@@ -1,0 +1,37 @@
+,model,OR,CI_low,CI_high,p
+Intercept,Logit Appliances,0.128,0.07,0.234,0.0
+log_length_z,Logit Appliances,2.872,2.681,3.077,0.0
+extremity,Logit Appliances,1.058,0.757,1.479,0.74
+negative,Logit Appliances,2.341,1.98,2.768,0.0
+verified,Logit Appliances,1.52,0.824,2.805,0.181
+has_image,Logit Appliances,2.226,1.163,4.258,0.016
+has_video,Logit Appliances,6.196,3.505,10.952,0.0
+age_years_z,Logit Appliances,1.253,1.194,1.314,0.0
+sentiment_z,Logit Appliances,1.065,1.001,1.132,0.046
+arousal_z,Logit Appliances,1.032,0.972,1.095,0.3
+I(arousal_z ** 2),Logit Appliances,1.035,1.012,1.057,0.002
+arousal_missing,Logit Appliances,1.883,1.368,2.59,0.0
+rec_per100_z,Logit Appliances,1.008,0.953,1.067,0.775
+two_sided,Logit Appliances,1.096,0.975,1.232,0.123
+pos_star_neg_text,Logit Appliances,1.387,0.922,2.086,0.117
+neg_star_pos_text,Logit Appliances,0.956,0.704,1.297,0.772
+verified:extremity,Logit Appliances,0.834,0.592,1.175,0.299
+has_image:extremity,Logit Appliances,0.941,0.659,1.343,0.738
+Intercept,Logit Musical_Instruments,0.031,0.018,0.051,0.0
+log_length_z,Logit Musical_Instruments,3.682,3.379,4.012,0.0
+extremity,Logit Musical_Instruments,1.15,0.869,1.522,0.327
+negative,Logit Musical_Instruments,1.875,1.491,2.358,0.0
+verified,Logit Musical_Instruments,1.651,0.988,2.757,0.055
+has_image,Logit Musical_Instruments,1.233,0.632,2.406,0.539
+has_video,Logit Musical_Instruments,4.745,3.021,7.454,0.0
+age_years_z,Logit Musical_Instruments,1.64,1.564,1.721,0.0
+sentiment_z,Logit Musical_Instruments,0.999,0.925,1.078,0.978
+arousal_z,Logit Musical_Instruments,1.184,1.087,1.289,0.0
+I(arousal_z ** 2),Logit Musical_Instruments,0.982,0.944,1.022,0.373
+arousal_missing,Logit Musical_Instruments,1.934,1.057,3.54,0.032
+rec_per100_z,Logit Musical_Instruments,1.034,0.964,1.109,0.35
+two_sided,Logit Musical_Instruments,0.966,0.851,1.098,0.599
+pos_star_neg_text,Logit Musical_Instruments,1.013,0.608,1.687,0.96
+neg_star_pos_text,Logit Musical_Instruments,0.678,0.48,0.958,0.027
+verified:extremity,Logit Musical_Instruments,1.0,0.746,1.339,0.998
+has_image:extremity,Logit Musical_Instruments,1.319,0.913,1.906,0.14

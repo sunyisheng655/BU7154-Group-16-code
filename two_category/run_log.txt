@@ -1,0 +1,576 @@
+
+##### CELL 1 [Musical_Instruments]: # Settings: change these three lines, then run this cell first in every session
+Category: Musical_Instruments | Seed: BU7154G16 | Output folder: /Users/sunyisheng/Desktop/Sunyisheng/Learning-教育学习/Overseas-海外教育/Trinity-三一学院/foundation of ba/小组作业/amazon/Group16-Project-小组项目/BU7154-Group-16-code/data/two_category
+
+##### CELL 3 [Musical_Instruments]: # Cell 1: download into the Colab session
+
+##### CELL 4 [Musical_Instruments]: # Cell 2: inspect the file without loading it
+Fields: ['asin', 'helpful_vote', 'images', 'parent_asin', 'rating', 'text', 'timestamp', 'title', 'user_id', 'verified_purchase']
+Example: {'rating': 5.0, 'helpful_vote': 0, 'verified_purchase': True}
+Total reviews in file: 3,017,439
+
+##### CELL 7 [Musical_Instruments]: # Cell 3: draw a reproducible random sample (takes several minutes; prints nothing until d
+Total reviews read:   3,017,439
+Usable reviews:       3,014,607 (99.91%)
+Sample drawn:         20,000
+Zero helpful votes:   72.3%
+
+##### CELL 8 [Musical_Instruments]: # Cell 4: save to Google Drive so the files survive the session
+Saved: ['step6_poisson_vs_nb.csv', 'step6_pooled_interactions.csv', 'step6_cleaning_log.csv', 'step7_logit_or.csv', 'step6_four_model_comparison.csv', 'Musical_Instruments_first_look.png', 'Musical_Instruments_features.csv', 'step6_missing_value_check.csv', 'step7_auc.csv', 'Musical_Instruments_sample_20000.csv', 'Appliances_first_look.png', 'Appliances_features_first_look.png', 'step6_cleaning_check.csv', 'step6_model_comparison.csv', 'Warriner_VAD_Lexicon.xlsx', 'Appliances_sample_20000.csv', 'Appliances_features.csv', 'Appliances_pilot_200.csv', 'Musical_Instruments_pilot_200.csv', 'two_category_model_data.csv', 'step6_nb_irr_by_category.csv', 'Musical_Instruments_features_first_look.png']
+BU7154G16
+
+##### CELL 9 [Musical_Instruments]: # Cell 5: a first look at the sample
+
+##### CELL 15 [Musical_Instruments]: # Cell 7: build the review features
+Using lexicon: Warriner_VAD_Lexicon.xlsx
+Sentiment scored in 2 seconds
+Reviews with no arousal words: 629
+               mean    std   min      max
+helpful_vote   1.10   7.05  0.00   443.00
+word_count    43.97  72.26  1.00  2927.00
+log_length     3.13   1.18  0.69     7.98
+rating         4.26   1.27  1.00     5.00
+extremity      1.69   0.59  0.00     2.00
+negative       0.13   0.33  0.00     1.00
+verified       0.92   0.27  0.00     1.00
+has_image      0.05   0.23  0.00     1.00
+age_years      5.05   3.11  0.00    20.88
+sentiment      0.52   0.45 -0.99     1.00
+arousal        4.02   0.42  2.21     6.86
+Saved: Musical_Instruments_features.csv
+
+##### CELL 17 [Musical_Instruments]: # Cell 8: how do the features relate to helpfulness? (a first look, not a model)
+Reviews per group  verified: {1: 18415, 0: 1585}  has_image: {0: 18921, 1: 1079}
+
+##### CELL 1 [Appliances]: # Settings: change these three lines, then run this cell first in every session
+Category: Appliances | Seed: BU7154G16 | Output folder: /Users/sunyisheng/Desktop/Sunyisheng/Learning-教育学习/Overseas-海外教育/Trinity-三一学院/foundation of ba/小组作业/amazon/Group16-Project-小组项目/BU7154-Group-16-code/data/two_category
+
+##### CELL 3 [Appliances]: # Cell 1: download into the Colab session
+
+##### CELL 4 [Appliances]: # Cell 2: inspect the file without loading it
+Fields: ['asin', 'helpful_vote', 'images', 'parent_asin', 'rating', 'text', 'timestamp', 'title', 'user_id', 'verified_purchase']
+Example: {'rating': 5.0, 'helpful_vote': 0, 'verified_purchase': True}
+Total reviews in file: 2,128,605
+
+##### CELL 7 [Appliances]: # Cell 3: draw a reproducible random sample (takes several minutes; prints nothing until d
+Total reviews read:   2,128,605
+Usable reviews:       2,126,540 (99.90%)
+Sample drawn:         20,000
+Zero helpful votes:   80.8%
+
+##### CELL 8 [Appliances]: # Cell 4: save to Google Drive so the files survive the session
+Saved: ['step6_poisson_vs_nb.csv', 'step6_pooled_interactions.csv', 'step6_cleaning_log.csv', 'step7_logit_or.csv', 'step6_four_model_comparison.csv', 'Musical_Instruments_first_look.png', 'Musical_Instruments_features.csv', 'step6_missing_value_check.csv', 'step7_auc.csv', 'Musical_Instruments_sample_20000.csv', 'Appliances_first_look.png', 'Appliances_features_first_look.png', 'step6_cleaning_check.csv', 'step6_model_comparison.csv', 'Warriner_VAD_Lexicon.xlsx', 'Appliances_sample_20000.csv', 'Appliances_features.csv', 'Appliances_pilot_200.csv', 'Musical_Instruments_pilot_200.csv', 'two_category_model_data.csv', 'step6_nb_irr_by_category.csv', 'Musical_Instruments_features_first_look.png']
+BU7154G16
+
+##### CELL 9 [Appliances]: # Cell 5: a first look at the sample
+
+##### CELL 12 [Appliances]: # Cell 6: does the review text match the coding? (Voss et al., 2003 adjectives)
+  Category  % HED words  % UT words
+Appliances          1.0         1.6
+
+##### CELL 15 [Appliances]: # Cell 7: build the review features
+Using lexicon: Warriner_VAD_Lexicon.xlsx
+Sentiment scored in 1 seconds
+Reviews with no arousal words: 949
+               mean    std   min      max
+helpful_vote   0.89   6.87  0.00   519.00
+word_count    31.39  49.30  1.00  1257.00
+log_length     2.85   1.11  0.69     7.14
+rating         4.24   1.38  1.00     5.00
+extremity      1.78   0.52  0.00     2.00
+negative       0.15   0.36  0.00     1.00
+verified       0.96   0.20  0.00     1.00
+has_image      0.04   0.19  0.00     1.00
+age_years      4.19   2.72  0.00    18.48
+sentiment      0.42   0.46 -0.99     1.00
+arousal        3.94   0.40  1.95     6.86
+Saved: Appliances_features.csv
+
+##### CELL 17 [Appliances]: # Cell 8: how do the features relate to helpfulness? (a first look, not a model)
+Reviews per group  verified: {1: 19176, 0: 824}  has_image: {0: 19261, 1: 739}
+
+##### CELL 12 [both]: # Cell 6: does the review text match the coding? (Voss et al., 2003 adjectives)
+           Category  % HED words  % UT words
+         Appliances          1.0         1.6
+Musical_Instruments          4.2         2.0
+
+##### CELL 20 [both]: # ===== Cell 8b: Step 4b, text-mining variables (run once per session, before Cell 9) ====
+
+Appliances: share flagged  rec>0 0.041 | two_sided 0.202 | pos_star_neg_text 0.011 | neg_star_pos_text 0.021
+
+--- 20 reviews flagged by rec_per100 (Appliances) ---
+[1.0*] This worked great for about 3 weeks, then nothing :( I’m making sure it has water, I have unplugged it and plugged it back in. I’m very disappointed.
+[5.0*] Wirks great. Dont buy the led bulbs. They flicker on the low setting.  Super quiet fan, puts out plenty of light. Very happy with the purchase
+[1.0*] Did did not get the glasses clean it all. Was not impressed with the size I live alone it was single-serving but it still did not really fit my dishes in the di
+[1.0*] This exhaust fan is horrible!!! Seller is a liar!!! This is NOT, NOT, NOT, ABSOLUTELY 100% NOT 400 CFM!!! It does a terrible job!!! Do not buy this fan!!! It is
+[5.0*] These handles work perfectly on my dryer. I would recommend to all.
+[5.0*] I gave more stars that it will show up on the reviews! I have found out if you put one star no one can read your review! Do not waste your money!I would not rec
+[1.0*] At first, we were pleased with the performance of this product when it arrived. However, it quit working after only 3 1/2 months. We had to send it back to the 
+[5.0*] I love the Hario brew method. My coffee I almost never make my coffee any other way! I strongly recommend that you give this brew a try... If you don't want to 
+[1.0*] These had the actual Chemex box's pics in the picture initially. When I used them after receiving them, the paper was so thin and just tasted like recycled pape
+[5.0*] Word can not express how happy I am that I bought this little portable washing mashing! Like for real. I just finished my second load of laundry! Yeah the loads
+[1.0*] Did not work! Caused the water to overflow in the k cup causing an error message.
+[1.0*] Edit 9-11-17, obviously this is a 10 month part. Bought a second one after the first one went out in 10 months, had it professionally checked, it was correct. I
+[5.0*] Excellent product. Price was exceptional and the filter works beautifully. I would recommend this product over the pricey name brand.
+[1.0*] I am experiencing the same &#34;customer no service&#34; as the other people.  The Thermador Microwave drawer model also has issues.Stay away from this brand!!
+[5.0*] Heard a lot of negatives about the refrigerator I just bought freezing food in the fridge compartment when they set the dial to Recommended.  I had the same pro
+[1.0*] Did well for 4 months then leaked all water from reservoir overnight onto countertop.  Set in sink next night and same result.  Should have listened to the revi
+[1.0*] Would give a zero if possible. Received on June 15, worked till Jul 20th without problem then caught fire. It burnt lid switch and connector that it connects to
+[5.0*] These are a great way to save money and avoid buying overpriced k-pods. I recommend buying the small paper filters that fit inside, which a) keep the tiny bits 
+[5.0*] We had an old microwave above our stove and we decided to replace it with just a vent. This ductless vent hood is perfect! So easy to install and very lightweig
+[5.0*] This part compared nicely to the OEM Part. Fit and finish was great. Part fit exactly and worded fine. Solved my problem. I would recommend this part.
+
+--- 20 reviews flagged by two_sided (Appliances) ---
+[5.0*] I have one already but I make so many cappuccinos in weekend mornings that getting another one and getting it fast was great, just in time for the weekend, I'm 
+[4.0*] The extender words just as it should.  However, I thought the other reviews were exaggerating with how flimsy and cheap the plastic is for the price.  they were
+[1.0*] Paid more since this was listed as Genuine GE part, but this does not come in the GE packaging, and the part number on the bag doesn't even match the one listed
+[1.0*] I purchased this to move my washer into the kitchen when in use (we don't have regular hookups). When I first used it, it kept coming apart. The 'locks' that ar
+[1.0*] piece of crap..leaks all over the place and only gives you half a cup of coffee...would have sent it back but too lazy to package it back up....how can you make
+[1.0*] The belt was about an inch to long for my magic chef 1.5 cu ft dryer. I noticed it was loose on instillation but I also know these belts don't need extreme tens
+[5.0*] I have a Class "A" 35 foot Motorhome and like most motorhomes under "One Hundred Thousand Dollars" the refrigerators are on the small side and in the freezer yo
+[4.0*] Excellent I finally found the correct part and it fit and worked beautifully. I did not rate it 5 stars because it is a bit pricy but the convenience of having 
+[1.0*] That machine is leaking.I did apply return. But nobody answer me.
+[4.0*] It’s a good product; but over priced on my opinion.  The problem is it’s hard to find; so luckily Amazon had it available.
+[1.0*] It was in a protective package, but it didn't matter it don't work so I'll junk it with the rest of the dishwasher because the pump is probably burnt up now due
+[2.0*] it works great except for one thing, condensation build up on the door leaves a puddle of water below every day.  I've been trying to contact someone at the com
+[2.0*] Good quality but did not work with Whirlpool Duet washing machine as described.
+[1.0*] Filter fit but water tasted bad,even after days of use.went back to Samsung filters from lowes.i hate to pay their prices,but the water Tastes better
+[5.0*] Took a bit to get it right but once I found that you can't pack the coffee tight and need a slightly more course grind I was off and running.  Bought Starbucks 
+[1.0*] Hard to clean. Bulky but most of all...it di not last 1 year!
+[4.0*] It was a bit hard to swallow the price of this unit but it was more affordable from this supplier than anywhere else I found.  Fixed the problem immediately!
+[5.0*] On the first day my new expensive regular washer was installed, it quit working.  I have to hand drain the queen size duvet cover and put it into this Nictemaw 
+[1.0*] Don't buy this dishwasher. Nothing but trouble. Within the first month the control panel burned out. Now it is leaking and will not run. The hard food disposer 
+[3.0*] I purchased 3 of these to repair my GE Dishwasher upper rack  slide rails ( takes 2 but I purchased 1 extra just in case). However, all three broke in half tryi
+
+--- 20 reviews flagged by pos_star_neg_text (Appliances) ---
+[5.0*] My dryer suddenly started developing condensation in the drum. After researching what the likely cause was-a buildup of lint in the exhaust vent-I bought this c
+[5.0*] My old one was broken and kept eating my wife's clothes.  This fixed the problem and works just like when it was new.  Watched a YouTube video on how to install
+[5.0*] The inside of the part with the metal gear type housing wore out causing the agitator to not work because there was no gear or ridges to catch it. Replacement o
+[4.0*] The parts do fit, but the instructions are not adequate if your guides are completely worn out or missing.  The right hand side is a no brainer as it fits in sn
+[5.0*] I haven’t set it up yet but I don’t anticipate any problems, money saver in the long run, we will have our own nugget ice!
+[5.0*] the product in spite for the negative reviews works as expected
+[5.0*] My wife and I purchased a 6 year old house and we also bought a brand new washer and dryer. With 4 of us living here, I guess we have quite a bit more laundry t
+[4.0*] Went on smoothly and so far our dryer is working like a charm, however when we first installed it and used it for the first time, it made a horrible squeaking n
+[4.0*] Purchased, then Keurig failed, then replaced with another Keurig which did not required filters.
+[4.0*] The delivery was the problem.  Apparently the delivery person(s) rang the doorbell one time and left it on the sidewalk.  There was no sign of the truck at all,
+[4.0*] I love my ice maker, but I'm saddened that it sprung a leak after about 2 months. Customer service provided a full refund on my product. -1 star for the product
+[5.0*] After buying this ice machine just 15 months ago and using it 5 times per month it’s now leaking so bad I can’t use it anymore. The company has refused to repla
+[4.0*] Difficult to find for several months, this coffee filter is for the discontinued KitchenAid basket type "ProLine" series. The product does as it is described, b
+[5.0*] The install was a pain!  I mean miserable!  But that's the washer's fault not this little guy's.  Once installed my washer was quiet as can be again!
+[4.0*] Not a Exact fit had to change electric plug. would not be easy fix for average person.
+[5.0*] Pros: old ugly oven works  Cons: no new shiny oven for me
+[5.0*] The tensioner idler pulley (white) in this kit is the #1 failure point on most dryers.
+[5.0*] Definitely multi use friendly. It’s so hard to find a cost effective egg tray but look no further. Great for cost.
+[5.0*] I live in an apartment with a tiny kitchen. Added to that, I HATE doing dishes. I broke down and bought this because I started thinking about going disposable w
+[5.0*] This is third set I have ordered and they are faulty.  I can't get the top to stay closed. I checked for debris and there is none. The top just won't snap/stay 
+
+--- 20 reviews flagged by neg_star_pos_text (Appliances) ---
+[2.0*] Off dimensions and hard to fit. Not same filter as original ones. Won’t buy again.
+[2.0*] It makes ice really fast!  Easy to use.  I love the gourmet-style crunchy ice it produces, but the little icemaker was so loud it would overpower my TV in the n
+[1.0*] We purchased this item in 2020.  It was working perfectly.  I was cleaning regularly according to the manufacturers instructions.  Yesterday, my husband noticed
+[1.0*] Thus product wasn’t comparable, it was leaking inside my refrigerator.i just used  one ,but doesn’t work like my expectations.please let me return and have the 
+[1.0*] Received my portable ice maker.  Waited 1 hour to plug it up, filled reservoir with water.  Its making ice but the machine has a vibrating noise which is pretty
+[1.0*] It was installed in October 2020, in January 2022,  it started smelling really funny (oven), could not get help from customer service, not at all.  Today the ov
+[1.0*] These are great and make it very useful for making multiple cups in a row using your own coffee supply. The price here is over $20 and you can buy direct from K
+[2.0*] Died in less than a year and did not want to warranty it but did thanks to Amazon!
+[1.0*] Stay away from this product. It lasted 5 months and as you can tell in the photo started to burn. Caused my 220 to pop thank God
+[1.0*] I purchased this appliance about a year ago and have regretted it every day. It looks great but the 2 freezer drawers are so poorly designed it completely overr
+[2.0*] Honestly, it's just another eggspensive electronic toy. I'd rather go out and buy my 1,057th iPod or start saving up for that nice Lamborghini.
+[1.0*] Had ythe product not been defective i would have rated it wewll for ease of installation and value,  but I cannot rateell a defective product well.
+[1.0*] I bought 2 of these parts. Both failed. One after 2 weeks. One only lasted a week. I bought the same part. But it was name brand and it's still going strong aft
+[2.0*] Super flimsy, needs to be sealed up
+[2.0*] Looks just like the original and works... except the ravel of the switch is substantially more than the original. Had to modify the lid strike to make this work
+[1.0*] I purchased these filters after discovering the Whirlpool PUR water filters had been discontinued.  Initially, I was happy with the purchase, as the filter inst
+[2.0*] It makes ice, about seven minutes per 13 pieces of ice 'bullets.'  But its like a toy, if you really need ice, get a real icemaker.  This is like the Easy Bake 
+[2.0*] It comes in handy. I live in a 2nd floor loft and thought this would be perfect for simple every wear ( undies, socks, etc). The washer side is a very decent si
+[1.0*] Doesn't work properly, and the company Win Win(?) was not responsive to my specific question.  They did respond to me twice, but the answers were not related to
+[1.0*] I had to order another brand although this one said fit my stove. Burned up the first time is was turned on. When I ordered the OEM it was half the price, took 
+
+Musical_Instruments: share flagged  rec>0 0.057 | two_sided 0.292 | pos_star_neg_text 0.010 | neg_star_pos_text 0.024
+
+--- 20 reviews flagged by rec_per100 (Musical_Instruments) ---
+[5.0*] Overall: You get two great wireless mics that charge in a small case.  Pros: The microphone is small, lightweight, and easy to use, and it provides excellent au
+[5.0*] I have had this stand for at least 4-5 years. I play 3 nights a week and this stand has never let me down. I got tired of hauling around thick and bulky hardwar
+[5.0*] Would buy again
+[4.0*] Playing in an acoustic-electric duo, my bass sounded too twangy with regular bronze-wound acoustic bass strings.  Plus, my fingertips  kept getting black after 
+[5.0*] Don't waste your money on more expensive ones... These are as good as it gets.
+[4.0*] THE MIXER, ROCKVILLE 500 IS GREAT FOR THE MONEY. QUALITY IS OUTSTANDING. I PURCHASED THE MIXER, THE AMP, RPM45BT AND A PAIR OF  THE 12 INCH RSG 12 SPEAKERS, ALL
+[1.0*] First off I paid over $300 for a device that still requires a $10/month subscription. Lol and behold its supposedly massive song selection has absolutely nothin
+[5.0*] I've been DJing for about 15 years and was very happy to get this coffin. I brought me back to the days when I was starting out. I was a little disappointed in 
+[2.0*] I have no complaints about the cord. It's a cord so what can you go wrong with? It said it would ship here in 2 days if I got fastest delivery for a fee so I di
+[2.0*] If you want powerful mic don't buy this is good for little kids sing along is ok .
+[5.0*] Great mouth piece.my daughter uses it for music class.will buy again next year. Recommend this to any student 5 *.
+[5.0*] I am using this stand with a Roland FP-90x-BK digital piano.  Previously I had a double-X style stand that I used with similar Roland keyboards.  I was constant
+[4.0*] I have this amp hooked up to a equalizer playing my phone or iPod...pushing a set of DCM KX 212 400 watts and let me tell you it sounds great!Fan is a little lo
+[4.0*] I'd been searching high and low for a case that would fit the jumbo Alvarez I'd recently got a great deal on.  The jumbo cases were rarely in stock, and cost ab
+[5.0*] I admit that when I got this guitar I realized it is not of a professional quality. Regardless, there is nothing significantly wrong with this guitar that will 
+[2.0*] When all the previous reviews were published simultaneously on the same day, that should make one suspicious. But I went ahead and ordered it. After receiving t
+[4.0*] i have loved this so far.(3 months)  no complaints from me.  I would totally recommend this product to anyone. I use it to lead a band with. 2 Lr baggs DIs an A
+[5.0*] I love this Ukulele! The wood is beautiful. The sound is great. I recommend that you change your string for a better quality string like Aquila. It doesn't cost
+[5.0*] Item meets all expectations....fantastic sound for it's size..and it's lite weight....powered for plenty of punch....I would highly  recommend this speaker to a
+[5.0*] Couldn't have worked out better!  I've read reviews on some of these on how hard they are to squeeze the holder to make their mics fit in.  Not this one!  Very 
+
+--- 20 reviews flagged by two_sided (Musical_Instruments) ---
+[2.0*] This Ukulele will absolutely not hold tune... you will have to tune it every single time you play it..  If I play for about 30 minutes it seems to hold fine, bu
+[5.0*] I'm very beginner....don't know much about strings but these sound good.
+[3.0*] ok for the price.  should have spent $90 and bought a nicer one.  But this one works for the price
+[5.0*] Bought this because I needed a good overdrive that plays well with big open chords and wow...this is it. Crank the drive to max and let the notes drone thru and
+[5.0*] Bought for wife fo birthday and she was crazy happy with it, not a expert but it felt and looked fantastic
+[5.0*] Yes you heard that right these picks last me so long on my 10-52 there insanely fast the only problem I ever had was I couldn't get a grip buy just take solderi
+[4.0*] I bought this recently after just starting to learn classical guitar. I found it hard to get a good position with a foot stool that did not aggravate latent sci
+[4.0*] Each edge is flat, and that's the main reason to get this fret rocker. One guy complained about the powder coating, but mine doesn't have that issue at all. I w
+[5.0*] Great audio quality! I'm not a audiophile or anything like that but I know I good sounding mic when I hear one and this is exactly that. Easy to control setting
+[4.0*] Works as expected. It didn't come with the U-cable but I didn't actually need it. I'm looking forward to recording my videos.
+[4.0*] I was unsure if a regular stand would work for my jm, i have an eastwood sidejack too and it works well with both. Like people are saying, the bottom arms rotat
+[4.0*] Great bag, took all the heavy crap I carried around in my backpack and put it on wheels.  Nice compartments.  Dislikes: The individual pouches velcro in to plac
+[4.0*] Very good capo. Works for my acoustic guitar as well. Clamps nice and tight but isn't too hard to take off.
+[5.0*] This Casio LK260 61 keyboard is amazing,  I love this thing, I bought this for my 20 month old daughter and got a custom stand for it, I know she's a bit  young
+[5.0*] I bought it mainly as a companion for my Moog Sub37 and other hardware synths, but also for some soft synths as well. Beautiful and sturdy looking hardware. Was
+[5.0*] Bought for my daughter for Christmas. She loves it and it's a great starter kit. There might be a better one for the price but I doubt it. If it doesn't break, 
+[5.0*] Super.  I wouldn't be without one.  Lid fits very tight (be sure to follow directions and boil it) but I don't trust water inside my bassoon case. I carry it se
+[5.0*] Very impressed by the quality craftmanship of this guitar. Components were solid, no slop. Love the Bad Cat inlay logo on the headstock. I bought the flame mapl
+[4.0*] Very nice guitar for the price. I've ran into some problems with mine, but overall I'm satisfied. The bridge pins don't fit perfectly in the slots, and when plu
+[4.0*] Pretty slick little device.  Lots under the hood which is a good thing but to get to the deeper functions you'll need to pull out the manual.
+
+--- 20 reviews flagged by pos_star_neg_text (Musical_Instruments) ---
+[5.0*] They were easy to install, but the screws were missing when they arrived.
+[4.0*] You get what you pay for and at $3.50 per clamp these are what they are....lightweight C-clamps for attaching to round or square overhead tubing to hold light t
+[5.0*] I buoyed a couple of years ago,  and this was my first guitar, the quality is really good and the price is really good.  I use it almost every day. I've discove
+[5.0*] Sounds really good. I read an erroneous review stating it can be powered with a 9v battery. It can't. The center pin statement is confusing as it works on a sta
+[5.0*] Definitely worth the price, but seems like it may take a little time to &#34;break in&#34;. The spring is VERY stiff, and may not allow a person to move it very
+[5.0*] I've been using the Relay 30 for about 4 months now. It has never given me any problems, the signal is clear and I don't have to worry about stepping on any cab
+[4.0*] These are really fun for the kids. They're the perfect size for little hands. We use them in our home-church and it's gets the little kids involved in worship t
+[5.0*] This is one of the smaller unit where size doesn't matter. It is small, very light, and cheap. But this little unit is fully loaded with useable effects ranging
+[5.0*] 🔥🔥🔥
+[4.0*] Was pretty skeptical about this Chinese look-alike of the Roland street cube but I gave it a try and was surprised how loud and clear it sounds…even better than
+[5.0*] I had been really struggling with getting the tension correct between the strings and the bridge springs after installing a new set of 10s.  I had cranked the c
+[4.0*] Well designed.  Has no padded surfaces which was a mild disappointment.
+[5.0*] I don't know where to start so here it goes: If you really are into Rock Band drummin, the BUY THIS THING. You will never go back to the toys the game originall
+[5.0*] Got this for Christmas and have used it with Cakewalk Pyro to rip 7 albums so far. The quality of the sound is fantastic using the supplied cartrdige. No hiss a
+[4.0*] Once you have had one of these on your stand, you will never be happy with a stand that doesn't have one.  I would give it five stars if it did not have the ove
+[4.0*] When I decided to take my old bass out of the closet and start playing it again I found that I didn't have a cable. I ordered a different cable for my bass that
+[4.0*] The device itself has been rock solid...once I got the software to actually work. Which is a shame because it's the worst part of this product. Everything else 
+[4.0*] It showed up with the kickport sticker all messed up...Removed it.  Chrome is scuffed and had some kind of adhesive scattered over it. As for sound it really is
+[5.0*] Used Halloween 2016 on my front lawn... Put out fog for the entire block, without refilling! I used it for three hours on Halloween night, and it was the talk o
+[4.0*] Tighten this arm forcefully on the edge of the mounting surface, and use some oil on the stem where the arm inserts into the base. Otherwise the whole apparatus
+
+--- 20 reviews flagged by neg_star_pos_text (Musical_Instruments) ---
+[1.0*] My three year old returned one completely peeled like a banana. The sound isnt the worse but the cheapness can be heard as under this thin metal hides it's true
+[2.0*] I got this to put a B5 on a Les Paul Jr. Special. It's basically a flat top les paul with a tuneomatic bridge. The mount lined up perfectly and installed as des
+[2.0*] I have bought TWO Blue Yeti microphones. The first one died, it just wouldn't pick up any sound. I tried every fix on YouTube, nothing. So I figured I was just 
+[2.0*] Sorry to burst everyone's bubble out there that gave this guitar such great reviews, but I ordered this guitar and received it brand new, and all I can say is C
+[2.0*] The reason I was looking for a strap was to effectively take away my having to hold the ukulele while playing; by that I mean, this strap doesn't do anything to
+[1.0*] I'm returning this bridge because of several issues. I spent 2 days trying to make it work on my Gretsch Rat Rod because I saw a couple others say they fit thei
+[2.0*] As a professional percussionist, I can tell you definitively that these bells sound completely lackluster. A dry tone with almost no sustain and no fullness is 
+[1.0*] Tone is AWFUL.  Maybe I have high expectations.  I know, it's under $100, I shouldn't expect much.  But I've played toy tin whistles with a better sound.  Wait,
+[1.0*] Would love to love this fine looking keyboard, but no matter what I do it will not control the transport or any other part of Logic Pro X other than playing its
+[1.0*] I wish I had taken some pictures before returning it. The strings were rusty, the fret was not smooth and probably would have to have band-aids available after 
+[2.0*] Item arrived just a few minutes ago, and late. Upon taking it out of the box and showing my wife, I notice it has a giant dent in one corner. Great.
+[2.0*] i ordered this with the Audio technica Ath-M20x headphones. For the first week or so the microphone was perfect and i could be heard clearly with the microphone
+[2.0*] I bought the amp used, it was purchased from a music store and the owner said it was in proper working order, but with this switch, I wasn't able to switch betw
+[2.0*] Picks like to crack and break, I would recommend looking elsewhere.
+[1.0*] These don’t play well. If you want something decent in this price range for a kid to try in the key of C, get the Fender Blues Deluxe.
+[1.0*] I am returning this air horn.  I am going to pay a little more for the Stebel air horn which is much louder and deeper.  This horn looks and sounds like a kid's
+[2.0*] My organization bought this during the pandemic. We primarily use it for speakers and panelists at remote locations. Our audience size is 50.  I was originally 
+[1.0*] I did not care for the sound at all. Fidelity was way off and made it unusable for me. I have a feeling a lot of these mics come from the same white label provi
+[1.0*] OK, let's go thru things: 1)  The bag is too big for a conventional electric guitar, it is more like a bass gig bag.  WAY too long for my Les Paul. 2)  The plas
+[2.0*] I use the headphones with a Scarlett Solo USB to record the audio of screen shares I create for work. The build quality is OK, and the microphone is quite sensi
+
+##### CELL 21 [both]: # ===== Cell 9: Step 5, prepare the two-category model data =====
+Reviews with a user video: {'Appliances': 100, 'Musical_Instruments': 147}
+Rows used in the models: 40000 {'Appliances': 20000, 'Musical_Instruments': 20000}
+Reviews with no arousal score: {'Appliances': 949, 'Musical_Instruments': 629}
+
+Correlations:
+                    log_length_z  rating  extremity  negative  verified  has_image  age_years_z  sentiment_z  arousal_z  rec_per100_z  two_sided  pos_star_neg_text  neg_star_pos_text
+log_length_z               1.00   -0.19      -0.17      0.14     -0.20       0.17         0.07         0.14      -0.17         -0.02       0.53               0.07               0.15
+rating                    -0.19    1.00       0.35     -0.91      0.06      -0.06         0.05         0.53       0.08         -0.10      -0.17               0.03              -0.32
+extremity                 -0.17    0.35       1.00     -0.01      0.03      -0.00        -0.05         0.16       0.08          0.03      -0.28              -0.02              -0.04
+negative                   0.14   -0.91      -0.01      1.00     -0.05       0.06        -0.07        -0.49      -0.06          0.10       0.07              -0.04               0.37
+verified                  -0.20    0.06       0.03     -0.05      1.00      -0.07        -0.09        -0.03       0.01         -0.00      -0.12              -0.01              -0.05
+has_image                  0.17   -0.06      -0.00      0.06     -0.07       1.00        -0.13         0.02      -0.02         -0.00       0.09               0.00               0.03
+age_years_z                0.07    0.05      -0.05     -0.07     -0.09      -0.13         1.00         0.09       0.02         -0.01       0.05               0.00               0.01
+sentiment_z                0.14    0.53       0.16     -0.49     -0.03       0.02         0.09         1.00       0.10         -0.05       0.03              -0.25               0.09
+arousal_z                 -0.17    0.08       0.08     -0.06      0.01      -0.02         0.02         0.10       1.00          0.03      -0.08              -0.01              -0.02
+rec_per100_z              -0.02   -0.10       0.03      0.10     -0.00      -0.00        -0.01        -0.05       0.03          1.00      -0.03              -0.01               0.01
+two_sided                  0.53   -0.17      -0.28      0.07     -0.12       0.09         0.05         0.03      -0.08         -0.03       1.00               0.06               0.12
+pos_star_neg_text          0.07    0.03      -0.02     -0.04     -0.01       0.00         0.00        -0.25      -0.01         -0.01       0.06               1.00              -0.02
+neg_star_pos_text          0.15   -0.32      -0.04      0.37     -0.05       0.03         0.01         0.09      -0.02          0.01       0.12              -0.02               1.00
+
+VIF: {'log_length_z': np.float64(1.66), 'extremity': np.float64(1.16), 'negative': np.float64(2.02), 'verified': np.float64(1.05), 'has_image': np.float64(1.07), 'has_video': np.float64(1.02), 'age_years_z': np.float64(1.05), 'sentiment_z': np.float64(1.99), 'arousal_z': np.float64(1.06), 'rec_per100_z': np.float64(1.01), 'two_sided': np.float64(1.47), 'pos_star_neg_text': np.float64(1.17), 'neg_star_pos_text': np.float64(1.36)}
+
+##### CELL 22 [both]: # ===== Cell 10: Step 6, Poisson vs Negative Binomial per category =====
+Appliances: adding Step 4b variables + arousal^2 + Choi terms changes AIC by -198.2 and BIC by -135.0 (negative = better)
+Appliances: mean votes 0.89, variance 47.2, ratio 53.1
+Musical_Instruments: adding Step 4b variables + arousal^2 + Choi terms changes AIC by -249.1 and BIC by -185.8 (negative = better)
+Musical_Instruments: mean votes 1.10, variance 49.8, ratio 45.1
+
+Model comparison (lower AIC/BIC is better):
+            category   model       AIC       BIC  obs_zero  pred_zero  alpha
+         Appliances Poisson 74148.275 74290.537     0.808      0.631    NaN
+         Appliances  NegBin 32079.257 32229.423     0.808      0.811  5.746
+Musical_Instruments Poisson 80823.180 80965.443     0.723      0.544    NaN
+Musical_Instruments  NegBin 41212.675 41362.841     0.723      0.728  3.287
+
+Negative Binomial IRRs (clustered 95% CI):
+                                       model     IRR  CI_low  CI_high      p
+Intercept                     NB Appliances   0.316   0.108    0.926  0.036
+log_length_z                  NB Appliances   2.990   2.663    3.356  0.000
+extremity                     NB Appliances   1.326   0.756    2.323  0.325
+negative                      NB Appliances   2.234   1.700    2.934  0.000
+verified                      NB Appliances   1.125   0.387    3.274  0.828
+has_image                     NB Appliances   2.806   1.561    5.045  0.001
+has_video                     NB Appliances  15.106   3.230   70.653  0.001
+age_years_z                   NB Appliances   1.267   1.190    1.349  0.000
+sentiment_z                   NB Appliances   1.136   1.022    1.263  0.018
+arousal_z                     NB Appliances   1.042   0.956    1.136  0.345
+I(arousal_z ** 2)             NB Appliances   1.013   0.984    1.043  0.381
+arousal_missing               NB Appliances   3.457   1.210    9.878  0.021
+rec_per100_z                  NB Appliances   0.988   0.927    1.053  0.709
+two_sided                     NB Appliances   1.066   0.903    1.258  0.453
+pos_star_neg_text             NB Appliances   1.853   1.058    3.246  0.031
+neg_star_pos_text             NB Appliances   0.709   0.419    1.197  0.198
+verified:extremity            NB Appliances   0.725   0.412    1.278  0.267
+has_image:extremity           NB Appliances   0.943   0.678    1.310  0.726
+Intercept            NB Musical_Instruments   0.221   0.145    0.338  0.000
+log_length_z         NB Musical_Instruments   2.677   2.438    2.940  0.000
+extremity            NB Musical_Instruments   1.007   0.803    1.263  0.951
+negative             NB Musical_Instruments   1.422   1.208    1.675  0.000
+verified             NB Musical_Instruments   1.505   0.985    2.299  0.059
+has_image            NB Musical_Instruments   2.228   0.805    6.167  0.123
+has_video            NB Musical_Instruments   6.765   3.515   13.020  0.000
+age_years_z          NB Musical_Instruments   1.450   1.377    1.527  0.000
+sentiment_z          NB Musical_Instruments   1.049   0.989    1.113  0.108
+arousal_z            NB Musical_Instruments   1.120   1.046    1.199  0.001
+I(arousal_z ** 2)    NB Musical_Instruments   0.987   0.956    1.019  0.422
+arousal_missing      NB Musical_Instruments   1.216   0.884    1.673  0.230
+rec_per100_z         NB Musical_Instruments   1.039   0.977    1.105  0.227
+two_sided            NB Musical_Instruments   1.077   0.902    1.286  0.411
+pos_star_neg_text    NB Musical_Instruments   1.154   0.797    1.673  0.448
+neg_star_pos_text    NB Musical_Instruments   0.934   0.642    1.359  0.722
+verified:extremity   NB Musical_Instruments   1.076   0.849    1.365  0.545
+has_image:extremity  NB Musical_Instruments   1.273   0.663    2.445  0.468
+
+##### CELL 23 [both]: # ===== Cell 10b (professor's suggestion): zero-inflated models. Slow: several minutes ===
+
+Poisson / NB / ZIP / ZINB, lower is better:
+            category   model     AIC     BIC converged
+         Appliances Poisson 74148.3 74290.5       NaN
+         Appliances  NegBin 32079.3 32229.4       NaN
+Musical_Instruments Poisson 80823.2 80965.4       NaN
+Musical_Instruments  NegBin 41212.7 41362.8       NaN
+         Appliances     ZIP 57923.1 58089.1      True
+         Appliances    ZINB 32085.3 32259.1      True
+Musical_Instruments     ZIP 67841.9 68007.9      True
+Musical_Instruments    ZINB 41217.8 41391.7      True
+
+##### CELL 24 [both]: # ===== Cell 11: pooled model, does the effect differ by product type? =====
+
+Pooled NB, interaction terms (IRR > 1 = stronger effect for experience goods):
+                                   model    IRR  CI_low  CI_high      p
+experience                    NB pooled  0.394   0.246    0.631  0.000
+experience:log_length_z       NB pooled  0.929   0.827    1.044  0.218
+experience:extremity          NB pooled  1.075   0.932    1.240  0.319
+experience:negative           NB pooled  0.748   0.600    0.932  0.010
+experience:verified           NB pooled  2.396   1.604    3.578  0.000
+experience:has_image          NB pooled  1.283   0.727    2.265  0.389
+experience:has_video          NB pooled  0.350   0.059    2.072  0.247
+experience:arousal_z          NB pooled  1.061   0.956    1.178  0.266
+experience:pos_star_neg_text  NB pooled  0.769   0.437    1.353  0.362
+experience:rec_per100_z       NB pooled  1.051   0.961    1.150  0.274
+
+##### CELL 25 [both]: # ===== Cell 12: Step 7, "highly helpful" logistic regression and test-set AUC =====
+
+Step 7, test-set AUC:
+            category  P90_cutoff  share_highly_helpful  AUC_full  AUC_without_age  AUC_length_only
+         Appliances         1.0                 0.192     0.776            0.774            0.758
+Musical_Instruments         2.0                 0.143     0.802            0.782            0.778
+
+Odds ratios:
+                                          model     OR  CI_low  CI_high      p
+Intercept                     Logit Appliances  0.128   0.070    0.234  0.000
+log_length_z                  Logit Appliances  2.872   2.681    3.077  0.000
+extremity                     Logit Appliances  1.058   0.757    1.479  0.740
+negative                      Logit Appliances  2.341   1.980    2.768  0.000
+verified                      Logit Appliances  1.520   0.824    2.805  0.181
+has_image                     Logit Appliances  2.226   1.163    4.258  0.016
+has_video                     Logit Appliances  6.196   3.505   10.952  0.000
+age_years_z                   Logit Appliances  1.253   1.194    1.314  0.000
+sentiment_z                   Logit Appliances  1.065   1.001    1.132  0.046
+arousal_z                     Logit Appliances  1.032   0.972    1.095  0.300
+I(arousal_z ** 2)             Logit Appliances  1.035   1.012    1.057  0.002
+arousal_missing               Logit Appliances  1.883   1.368    2.590  0.000
+rec_per100_z                  Logit Appliances  1.008   0.953    1.067  0.775
+two_sided                     Logit Appliances  1.096   0.975    1.232  0.123
+pos_star_neg_text             Logit Appliances  1.387   0.922    2.086  0.117
+neg_star_pos_text             Logit Appliances  0.956   0.704    1.297  0.772
+verified:extremity            Logit Appliances  0.834   0.592    1.175  0.299
+has_image:extremity           Logit Appliances  0.941   0.659    1.343  0.738
+Intercept            Logit Musical_Instruments  0.031   0.018    0.051  0.000
+log_length_z         Logit Musical_Instruments  3.682   3.379    4.012  0.000
+extremity            Logit Musical_Instruments  1.150   0.869    1.522  0.327
+negative             Logit Musical_Instruments  1.875   1.491    2.358  0.000
+verified             Logit Musical_Instruments  1.651   0.988    2.757  0.055
+has_image            Logit Musical_Instruments  1.233   0.632    2.406  0.539
+has_video            Logit Musical_Instruments  4.745   3.021    7.454  0.000
+age_years_z          Logit Musical_Instruments  1.640   1.564    1.721  0.000
+sentiment_z          Logit Musical_Instruments  0.999   0.925    1.078  0.978
+arousal_z            Logit Musical_Instruments  1.184   1.087    1.289  0.000
+I(arousal_z ** 2)    Logit Musical_Instruments  0.982   0.944    1.022  0.373
+arousal_missing      Logit Musical_Instruments  1.934   1.057    3.540  0.032
+rec_per100_z         Logit Musical_Instruments  1.034   0.964    1.109  0.350
+two_sided            Logit Musical_Instruments  0.966   0.851    1.098  0.599
+pos_star_neg_text    Logit Musical_Instruments  1.013   0.608    1.687  0.960
+neg_star_pos_text    Logit Musical_Instruments  0.678   0.480    0.958  0.027
+verified:extremity   Logit Musical_Instruments  1.000   0.746    1.339  0.998
+has_image:extremity  Logit Musical_Instruments  1.319   0.913    1.906  0.140
+
+##### CELL 26 [both]: # ===== Cell 10c: missing-value check, complete cases vs mean + flag (professor's suggesti
+           category                term  IRR_mean_plus_flag  p_mean_plus_flag  IRR_complete_cases  p_complete_cases  n_complete  abs_diff  sig_changes
+         Appliances        log_length_z               2.990             0.000               3.074             0.000       19051     0.085        False
+         Appliances           extremity               1.326             0.325               1.352             0.291       19051     0.026        False
+         Appliances            negative               2.234             0.000               2.081             0.000       19051     0.153        False
+         Appliances            verified               1.125             0.828               1.189             0.748       19051     0.064        False
+         Appliances           has_image               2.806             0.001               2.672             0.001       19051     0.134        False
+         Appliances           has_video              15.106             0.001               4.715             0.000       19051    10.391        False
+         Appliances         age_years_z               1.267             0.000               1.281             0.000       19051     0.014        False
+         Appliances         sentiment_z               1.136             0.018               1.096             0.054       19051     0.040         True
+         Appliances           arousal_z               1.042             0.345               1.050             0.261       19051     0.008        False
+         Appliances   I(arousal_z ** 2)               1.013             0.381               1.013             0.376       19051     0.000        False
+         Appliances        rec_per100_z               0.988             0.709               0.992             0.810       19051     0.004        False
+         Appliances           two_sided               1.066             0.453               1.046             0.596       19051     0.020        False
+         Appliances   pos_star_neg_text               1.853             0.031               1.658             0.067       19051     0.195         True
+         Appliances   neg_star_pos_text               0.709             0.198               0.754             0.290       19051     0.046        False
+         Appliances  verified:extremity               0.725             0.267               0.706             0.227       19051     0.020        False
+         Appliances has_image:extremity               0.943             0.726               0.969             0.852       19051     0.026        False
+Musical_Instruments        log_length_z               2.677             0.000               2.686             0.000       19371     0.009        False
+Musical_Instruments           extremity               1.007             0.951               1.013             0.912       19371     0.006        False
+Musical_Instruments            negative               1.422             0.000               1.408             0.000       19371     0.014        False
+Musical_Instruments            verified               1.505             0.059               1.499             0.063       19371     0.006        False
+Musical_Instruments           has_image               2.228             0.123               2.264             0.116       19371     0.036        False
+Musical_Instruments           has_video               6.765             0.000               6.781             0.000       19371     0.016        False
+Musical_Instruments         age_years_z               1.450             0.000               1.449             0.000       19371     0.001        False
+Musical_Instruments         sentiment_z               1.049             0.108               1.048             0.124       19371     0.002        False
+Musical_Instruments           arousal_z               1.120             0.001               1.119             0.001       19371     0.001        False
+Musical_Instruments   I(arousal_z ** 2)               0.987             0.422               0.987             0.432       19371     0.000        False
+Musical_Instruments        rec_per100_z               1.039             0.227               1.039             0.224       19371     0.000        False
+Musical_Instruments           two_sided               1.077             0.411               1.078             0.409       19371     0.001        False
+Musical_Instruments   pos_star_neg_text               1.154             0.448               1.123             0.551       19371     0.031        False
+Musical_Instruments   neg_star_pos_text               0.934             0.722               0.934             0.723       19371     0.000        False
+Musical_Instruments  verified:extremity               1.076             0.545               1.081             0.523       19371     0.005        False
+Musical_Instruments has_image:extremity               1.273             0.468               1.260             0.490       19371     0.013        False
+
+Largest IRR difference per category: {'Appliances': 10.391, 'Musical_Instruments': 0.036}
+Terms whose 5% significance changes: [['Appliances', 'sentiment_z'], ['Appliances', 'pos_star_neg_text']]
+
+##### CELL 27 [both]: # ===== Cell 10d: do conclusions change between Poisson and Negative Binomial? (Step 6 que
+           category                term  IRR_Poisson  p_Poisson  IRR_NB  p_NB  significance_differs
+         Appliances        log_length_z        3.829      0.000   2.990 0.000                 False
+         Appliances           extremity        0.892      0.767   1.326 0.325                 False
+         Appliances            negative        1.867      0.000   2.234 0.000                 False
+         Appliances            verified        0.622      0.521   1.125 0.828                 False
+         Appliances           has_image        1.840      0.342   2.806 0.001                  True
+         Appliances           has_video        2.600      0.001  15.106 0.001                 False
+         Appliances         age_years_z        1.251      0.000   1.267 0.000                 False
+         Appliances         sentiment_z        1.170      0.012   1.136 0.018                 False
+         Appliances           arousal_z        0.971      0.628   1.042 0.345                 False
+         Appliances   I(arousal_z ** 2)        1.034      0.062   1.013 0.381                 False
+         Appliances     arousal_missing        5.353      0.000   3.457 0.021                 False
+         Appliances        rec_per100_z        1.051      0.086   0.988 0.709                 False
+         Appliances           two_sided        0.846      0.325   1.066 0.453                 False
+         Appliances   pos_star_neg_text        1.391      0.258   1.853 0.031                  True
+         Appliances   neg_star_pos_text        0.669      0.171   0.709 0.198                 False
+         Appliances  verified:extremity        1.215      0.600   0.725 0.267                 False
+         Appliances has_image:extremity        1.078      0.821   0.943 0.726                 False
+Musical_Instruments        log_length_z        2.689      0.000   2.677 0.000                 False
+Musical_Instruments           extremity        1.138      0.512   1.007 0.951                 False
+Musical_Instruments            negative        1.283      0.057   1.422 0.000                  True
+Musical_Instruments            verified        1.534      0.125   1.505 0.059                 False
+Musical_Instruments           has_image        2.747      0.171   2.228 0.123                 False
+Musical_Instruments           has_video        4.717      0.001   6.765 0.000                 False
+Musical_Instruments         age_years_z        1.528      0.000   1.450 0.000                 False
+Musical_Instruments         sentiment_z        1.033      0.524   1.049 0.108                 False
+Musical_Instruments           arousal_z        1.110      0.097   1.120 0.001                  True
+Musical_Instruments   I(arousal_z ** 2)        0.973      0.277   0.987 0.422                 False
+Musical_Instruments     arousal_missing        1.138      0.518   1.216 0.230                 False
+Musical_Instruments        rec_per100_z        1.020      0.599   1.039 0.227                 False
+Musical_Instruments           two_sided        1.039      0.766   1.077 0.411                 False
+Musical_Instruments   pos_star_neg_text        0.986      0.959   1.154 0.448                 False
+Musical_Instruments   neg_star_pos_text        0.728      0.063   0.934 0.722                 False
+Musical_Instruments  verified:extremity        0.997      0.988   1.076 0.545                 False
+Musical_Instruments has_image:extremity        0.922      0.818   1.273 0.468                 False
+
+Terms significant in only one model: [['Appliances', 'has_image'], ['Appliances', 'pos_star_neg_text'], ['Musical_Instruments', 'negative'], ['Musical_Instruments', 'arousal_z']]
+
+##### CELL 28 [both]: # ===== Cell 10e: data-cleaning check (run after Cells 9-11; takes a few minutes) =====
+Examples of removed Spanish reviews (check them):
+           category lang                                                                                       text
+         Appliances   es PRECAUCIÓN Riesgo de incendio o explosión debido a la perforación de la tubería de refrige
+Musical_Instruments   es                                                         Es lo que esperaba. Todo muy bien.
+         Appliances   es                                              Es el repuesto que necesitaba  muchas gracias
+Musical_Instruments   es                                      Me encanto le pusimos el piano Yamaha para los nietos
+         Appliances   es Estuve sin usarla, pues me cambié a una casa que tenía máquinas. Hace 3 semanas comencé a 
+         Appliances   es                          Lo utilize para un horno convection y microwave modeloMC17J8000CG
+         Appliances   es                               Soy amante del café . El producto es como un brazo derecho .
+Musical_Instruments   es                            Excelente protección,, lo compre paquete abierto y parece nuevo
+         Appliances   es                                         Me gustaría k trajeran los filtros pero son buenos
+         Appliances   es                                                          El tamaño y la forma es perfecto,
+Musical_Instruments   es Muy buen producto pero lamentablemente el cable de alimentacion no funciona ahora tendre q
+Musical_Instruments   es                                                                   Me gusto y fasil de usar
+         Appliances   es                                         Muy bueno y lleva 21 días trabajando sin problemas
+         Appliances   es                                                           Es linda pero. Hace mucho ruido.
+         Appliances   es    Es una buena  compra  muy Fácil  de instalar  y muy Buen precio  y se los recomiendo  👍
+
+Cleaning log:
+                      start  duplicates_removed  html_codes_fixed  spanish_removed  final_rows
+Appliances           20000                   6               200              113       19881
+Musical_Instruments  20000                   0               393              133       19867
+
+Main vs cleaned NB results:
+            category                         term  IRR_main  p_main  IRR_cleaned  p_cleaned  significance_changes
+         Appliances                 log_length_z     2.990   0.000        2.994      0.000                 False
+         Appliances                    extremity     1.326   0.325        1.281      0.386                 False
+         Appliances                     negative     2.234   0.000        2.253      0.000                 False
+         Appliances                     verified     1.125   0.828        1.092      0.873                 False
+         Appliances                    has_image     2.806   0.001        2.823      0.001                 False
+         Appliances                    has_video    15.106   0.001       14.633      0.001                 False
+         Appliances                  age_years_z     1.267   0.000        1.266      0.000                 False
+         Appliances                  sentiment_z     1.136   0.018        1.134      0.018                 False
+         Appliances                    arousal_z     1.042   0.345        1.046      0.312                 False
+         Appliances            I(arousal_z ** 2)     1.013   0.381        1.013      0.375                 False
+         Appliances              arousal_missing     3.457   0.021        3.529      0.029                 False
+         Appliances                 rec_per100_z     0.988   0.709        0.986      0.658                 False
+         Appliances                    two_sided     1.066   0.453        1.071      0.420                 False
+         Appliances            pos_star_neg_text     1.853   0.031        1.865      0.030                 False
+         Appliances            neg_star_pos_text     0.709   0.198        0.713      0.212                 False
+         Appliances           verified:extremity     0.725   0.267        0.753      0.325                 False
+         Appliances          has_image:extremity     0.943   0.726        0.938      0.705                 False
+Musical_Instruments                 log_length_z     2.677   0.000        2.688      0.000                 False
+Musical_Instruments                    extremity     1.007   0.951        1.008      0.942                 False
+Musical_Instruments                     negative     1.422   0.000        1.397      0.000                 False
+Musical_Instruments                     verified     1.505   0.059        1.496      0.063                 False
+Musical_Instruments                    has_image     2.228   0.123        2.243      0.120                 False
+Musical_Instruments                    has_video     6.765   0.000        6.740      0.000                 False
+Musical_Instruments                  age_years_z     1.450   0.000        1.449      0.000                 False
+Musical_Instruments                  sentiment_z     1.049   0.108        1.045      0.146                 False
+Musical_Instruments                    arousal_z     1.120   0.001        1.118      0.001                 False
+Musical_Instruments            I(arousal_z ** 2)     0.987   0.422        0.988      0.472                 False
+Musical_Instruments              arousal_missing     1.216   0.230        1.265      0.174                 False
+Musical_Instruments                 rec_per100_z     1.039   0.227        1.040      0.220                 False
+Musical_Instruments                    two_sided     1.077   0.411        1.077      0.411                 False
+Musical_Instruments            pos_star_neg_text     1.154   0.448        1.122      0.557                 False
+Musical_Instruments            neg_star_pos_text     0.934   0.722        0.948      0.780                 False
+Musical_Instruments           verified:extremity     1.076   0.545        1.079      0.531                 False
+Musical_Instruments          has_image:extremity     1.273   0.468        1.277      0.466                 False
+             Pooled                   experience     0.394   0.000        0.409      0.000                 False
+             Pooled      experience:log_length_z     0.929   0.218        0.927      0.207                 False
+             Pooled         experience:extremity     1.075   0.319        1.078      0.301                 False
+             Pooled          experience:negative     0.748   0.010        0.733      0.006                 False
+             Pooled          experience:verified     2.396   0.000        2.309      0.000                 False
+             Pooled         experience:has_image     1.283   0.389        1.303      0.365                 False
+             Pooled         experience:has_video     0.350   0.247        0.356      0.278                 False
+             Pooled         experience:arousal_z     1.061   0.266        1.056      0.306                 False
+             Pooled experience:pos_star_neg_text     0.769   0.362        0.764      0.359                 False
+             Pooled      experience:rec_per100_z     1.051   0.274        1.055      0.249                 False
+
+Terms whose 5% significance changes: []

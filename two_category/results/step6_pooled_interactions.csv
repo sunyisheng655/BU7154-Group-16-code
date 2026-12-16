@@ -1,0 +1,29 @@
+,model,IRR,CI_low,CI_high,p
+Intercept,NB pooled,0.479,0.258,0.891,0.02
+log_length_z,NB pooled,2.933,2.632,3.268,0.0
+extremity,NB pooled,1.042,0.789,1.375,0.773
+negative,NB pooled,2.087,1.686,2.584,0.0
+verified,NB pooled,0.738,0.415,1.313,0.302
+has_image,NB pooled,2.182,1.063,4.478,0.033
+has_video,NB pooled,18.785,3.635,97.077,0.0
+age_years_z,NB pooled,1.375,1.321,1.432,0.0
+sentiment_z,NB pooled,1.095,1.026,1.168,0.006
+arousal_z,NB pooled,1.04,0.957,1.13,0.352
+I(arousal_z ** 2),NB pooled,1.0,0.978,1.021,0.968
+arousal_missing,NB pooled,2.409,1.13,5.132,0.023
+rec_per100_z,NB pooled,0.99,0.929,1.056,0.77
+two_sided,NB pooled,1.072,0.949,1.212,0.264
+pos_star_neg_text,NB pooled,1.672,1.016,2.751,0.043
+neg_star_pos_text,NB pooled,0.82,0.584,1.152,0.253
+verified:extremity,NB pooled,0.947,0.737,1.217,0.671
+has_image:extremity,NB pooled,1.109,0.74,1.663,0.616
+experience,NB pooled,0.394,0.246,0.631,0.0
+experience:log_length_z,NB pooled,0.929,0.827,1.044,0.218
+experience:extremity,NB pooled,1.075,0.932,1.24,0.319
+experience:negative,NB pooled,0.748,0.6,0.932,0.01
+experience:verified,NB pooled,2.396,1.604,3.578,0.0
+experience:has_image,NB pooled,1.283,0.727,2.265,0.389
+experience:has_video,NB pooled,0.35,0.059,2.072,0.247
+experience:arousal_z,NB pooled,1.061,0.956,1.178,0.266
+experience:pos_star_neg_text,NB pooled,0.769,0.437,1.353,0.362
+experience:rec_per100_z,NB pooled,1.051,0.961,1.15,0.274

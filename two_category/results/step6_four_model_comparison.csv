@@ -1,0 +1,9 @@
+category,model,AIC,BIC,converged
+Appliances,Poisson,74148.275,74290.537,
+Appliances,NegBin,32079.257,32229.423,
+Musical_Instruments,Poisson,80823.18,80965.443,
+Musical_Instruments,NegBin,41212.675,41362.841,
+Appliances,ZIP,57923.12954434724,58089.1027829505,True
+Appliances,ZINB,32085.25908491696,32259.135811072756,True
+Musical_Instruments,ZIP,67841.9369362315,68007.91017483476,True
+Musical_Instruments,ZINB,41217.795864890904,41391.6725910467,True

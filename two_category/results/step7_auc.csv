@@ -1,0 +1,3 @@
+category,P90_cutoff,share_highly_helpful,AUC_full,AUC_without_age,AUC_length_only
+Appliances,1.0,0.192,0.776,0.774,0.758
+Musical_Instruments,2.0,0.143,0.802,0.782,0.778

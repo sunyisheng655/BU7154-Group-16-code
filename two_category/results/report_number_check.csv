@@ -1,0 +1,74 @@
+section,item,category,report_value,recomputed,match
+5.1,share with exactly 1 vote %,Appliances,9.9,9.9,True
+5.1,share with 10+ votes %,Appliances,1.8,1.8,True
+5.1,top 1% of reviews: share of all votes %,Appliances,48.5,48.5,True
+5.1,five-star share %,Appliances,70.5,70.5,True
+5.1,one-star share %,Appliances,11.7,11.7,True
+5.1,first year,Appliances,2005,2005,True
+5.1,peak year,Appliances,2021,2021,True
+Table 5.1,max votes,Appliances,519,519,True
+Table 5.1,median words,Appliances,16,16,True
+Table 5.1,mean words,Appliances,31.4,31.4,True
+Table 5.1,verified %,Appliances,95.9,95.9,True
+Table 5.1,image %,Appliances,3.7,3.7,True
+Table 5.1,mean age (years),Appliances,4.19,4.19,True
+Table 5.1,mean sentiment,Appliances,0.42,0.42,True
+Table 5.1,mean arousal,Appliances,3.94,3.94,True
+5.1,"any vote, 1-10 words %",Appliances,6.9,6.9,True
+5.1,"any vote, 100+ words %",Appliances,62.7,62.7,True
+5.1,"any vote, unverified %",Appliances,36.4,36.4,True
+5.1,"any vote, verified %",Appliances,18.4,18.4,True
+5.1,"median words, unverified",Appliances,54,54,True
+5.1,"median words, verified",Appliances,16,16,True
+App A,"median words, with image",Appliances,47,47,True
+App A,"median words, no image",Appliances,16,16,True
+5.1,"any vote, VADER < -0.5 %",Appliances,39.9,39.9,True
+5.1,"median words, VADER < -0.5",Appliances,44,44,True
+App A,"any vote, with image %",Appliances,48.8,48.8,True
+App A,"any vote, no image %",Appliances,18.0,18.0,True
+App A,"any vote, 1-star %",Appliances,37.0,37.0,True
+App A,"any vote, 5-star %",Appliances,14.6,14.6,True
+App A,reviews from 2018 or later %,Appliances,72.0,72.0,True
+App A,mean extremity,Appliances,1.78,1.78,True
+App A,max words,Appliances,1257,1257,True
+5.6,4-5 stars with VADER <= -0.5 %,Appliances,1.1,1.1,True
+5.6,1-2 stars with VADER >= 0.5 %,Appliances,2.1,2.1,True
+5.1,top 1% of reviews: share of all votes %,Musical_Instruments,37.4,37.4,True
+5.1,five-star share %,Musical_Instruments,67.0,67.0,True
+5.1,one-star share %,Musical_Instruments,8.8,8.8,True
+5.1,first year,Musical_Instruments,2002,2002,True
+5.1,peak year,Musical_Instruments,2020,2020,True
+Table 5.1,max votes,Musical_Instruments,443,443,True
+Table 5.1,median words,Musical_Instruments,23,23,True
+Table 5.1,mean words,Musical_Instruments,44.0,44.0,True
+Table 5.1,verified %,Musical_Instruments,92.1,92.1,True
+Table 5.1,image %,Musical_Instruments,5.4,5.4,True
+Table 5.1,mean age (years),Musical_Instruments,5.05,5.05,True
+Table 5.1,mean sentiment,Musical_Instruments,0.52,0.52,True
+Table 5.1,mean arousal,Musical_Instruments,4.02,4.02,True
+5.1,"any vote, 1-10 words %",Musical_Instruments,10.5,10.5,True
+5.1,"any vote, 100+ words %",Musical_Instruments,65.9,65.9,True
+5.1,"any vote, VADER < -0.5 %",Musical_Instruments,40.3,40.3,True
+5.1,"median words, VADER < -0.5",Musical_Instruments,41,41,True
+App A,"any vote, with image %",Musical_Instruments,47.3,47.3,True
+App A,"any vote, no image %",Musical_Instruments,26.6,26.6,True
+App A,"any vote, 1-star %",Musical_Instruments,39.5,39.5,True
+App A,"any vote, 5-star %",Musical_Instruments,24.7,24.7,True
+App A,reviews from 2018 or later %,Musical_Instruments,60.7,60.7,True
+App A,mean extremity,Musical_Instruments,1.69,1.69,True
+App A,max words,Musical_Instruments,2927,2927,True
+5.6,4-5 stars with VADER <= -0.5 %,Musical_Instruments,1.0,1.0,True
+5.6,1-2 stars with VADER >= 0.5 %,Musical_Instruments,2.4,2.4,True
+4.2,any Voss scale word %,Appliances,2.5,2.5,True
+4.2,any Voss scale word %,Musical_Instruments,6.0,6.0,True
+App A,'fun' matches in MI (reviews containing 'fun'),Musical_Instruments,653,505,False
+App A,pilot reviews with <= 3 words,Appliances,19,19,True
+App A,pilot reviews with a video,Appliances,3,3,True
+App A,pilot reviews with HTML codes,Appliances,17,2,False
+App A,pilot reviews with <= 3 words,Musical_Instruments,24,24,True
+App A,pilot reviews with a video,Musical_Instruments,2,2,True
+App A,pilot reviews with HTML codes,Musical_Instruments,23,2,False
+5.5,"AIC change, text vars without video",Appliances,-0.5,-0.5,True
+5.5,"BIC change, text vars without video (report: 'raised BIC')",Appliances,> 0,54.8,False
+5.5,"AIC change, text vars without video",Musical_Instruments,-8.8,-8.8,True
+5.5,"BIC change, text vars without video (report: 'raised BIC')",Musical_Instruments,> 0,46.5,False

@@ -1,0 +1,5 @@
+category,model,AIC,BIC,obs_zero,pred_zero,alpha
+Appliances,Poisson,74148.275,74290.537,0.808,0.631,
+Appliances,NegBin,32079.257,32229.423,0.808,0.811,5.746
+Musical_Instruments,Poisson,80823.18,80965.443,0.723,0.544,
+Musical_Instruments,NegBin,41212.675,41362.841,0.723,0.728,3.287

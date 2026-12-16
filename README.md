@@ -14,6 +14,15 @@ Code and execution evidence for the BU7154 (Foundations of Business Analytics) g
 
 Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-identical files (SHA-256 prefixes: Water Filters `4e47748a415566c3`, Ice Makers `c6be3335dc47773d`, Dryer Parts `6e36a7eaa586fc67`, Portable Washers `535197a8ffea693a`). Each sub-category has its own random-number stream, so adding the second pair left the first two samples unchanged.
 
+## Two designs in this repository (updated 16 Dec 2026)
+
+- **Main analysis in the report: Appliances vs Musical Instruments.** Two Amazon categories, one search good and one experience good (Choi, 2022, Table B1). Folder **`two_category/`** holds:
+  - the group's Colab notebook;
+  - a local runner;
+  - result tables;
+  - a full reproduction check: all model outputs match, and 73 of 73 quoted descriptive numbers are confirmed.
+- **Within-category replication (report Section 5.8): four Appliances sub-categories.** Everything below this section is this design: scripts 01–15, `results/`, `figures/`, `ai_check/`.
+
 ## Research questions
 - **RQ1** Which features visible when a review is posted are associated with helpful votes?
 - **RQ2** Are extreme and negative reviews more helpful, and does this differ between search and experience goods?
