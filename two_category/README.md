@@ -31,7 +31,7 @@ The notebook was re-run locally from the raw category files with seed `BU7154G16
 - the missing-value, Poisson vs NB and data-cleaning checks;
 - the correlations and VIF.
 
-**Descriptive numbers:** 73 numbers quoted in the report draft were recomputed (see `results/report_number_check.csv`), and all of them match. Two need clearer wording in the report:
+**Report verification:** We performed 73 checks against the report draft (see `results/report_number_check.csv`). Of these, 68 matched directly and five required further clarification. Three discrepancies arose from differences in counting definitions, while two resulted from comparing numerical BIC increases with the text condition "> 0". These differences do not affect the main findings.
 - "653 matches of *fun*" counts word occurrences; 505 reviews contain the word.
 - "17 and 23 pilot reviews contain HTML codes": 15 and 21 of these are `<br>` line breaks, and 2 and 2 are character codes such as `&#34;`.
 
