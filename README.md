@@ -1,4 +1,4 @@
-# BU7154 Group 16 code — What makes an Amazon review helpful?
+<img width="3024" height="1898" alt="image" src="https://github.com/user-attachments/assets/27a16e89-ff81-4a12-9f15-4a8b0813eb1b" /># BU7154 Group 16 code — What makes an Amazon review helpful?
 
 Code and execution evidence for the BU7154 (Foundations of Business Analytics) group project, Trinity Business School, 2026/27.
 
@@ -25,11 +25,12 @@ Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-id
   - Following the module leader's feedback (16 Dec 2026), the report presents these as **variation within one search category**: replacement parts (Water Filters, Dryer Parts) vs whole appliances (Ice Makers, Portable Washers). They are not extra search or experience categories.
   - The code below keeps its original variable name `experience` (= whole appliance). Read "experience good" in this design as "whole appliance, with some experience attributes".
 
-## Research questions
-- **RQ1** Which features visible when a review is posted are associated with helpful votes?
-- **RQ2** Are extreme and negative reviews more helpful, and does this differ between search and experience goods?
-- **RQ3** Controlling for length, does specific content (compatibility info, time-in-use info, comparisons) add explanatory power, and differently by product type?
-- **RQ4** (added 13 Dec) Are highly emotional reviews, or reviews whose text contradicts their star rating, voted differently? How often does the text really contradict the stars, according to an independent AI rater on 200 reviews?
+## Research questions for the supplementary analysis
+
+- **RQ1** Which review features are associated with helpful votes within each Appliances sub-category?
+- **RQ2** Do the relationships between rating extremity, negative ratings and helpful votes differ between replacement parts and whole appliances?
+- **RQ3** After controlling for review length, do compatibility information, time-in-use information and product comparisons add explanatory power? Do these associations differ between replacement parts and whole appliances?
+- **RQ4** Are emotional intensity and rating–text mismatches associated with helpful votes? How often do VADER and an independent AI rater flag the same reviews in a sample of 200?
 - **Method question:** which count distribution (Poisson, NB, zero-inflated) and which predictor set fit best by AIC/BIC, and do results depend on how missing values are handled?
 
 ## Pipeline
