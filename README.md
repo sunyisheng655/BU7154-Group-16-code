@@ -20,7 +20,7 @@ Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-id
   - the group's Colab notebook;
   - a local runner;
   - result tables;
-  - a full reproduction check: all model outputs match, and 73 of 73 quoted descriptive numbers are confirmed.
+  - A reproduction check confirmed the model results. Of 73 automated checks, 68 matched directly and five required clarification due to differences in definitions or comparison formats.
 - **Variation within search goods (report Section 5.8): four Appliances sub-categories.** Everything below this section is this design: scripts 01–15, `results/`, `figures/`, `ai_check/`.
   - Following the module leader's feedback (16 Dec 2026), the report presents these as **variation within one search category**: replacement parts (Water Filters, Dryer Parts) vs whole appliances (Ice Makers, Portable Washers). They are not extra search or experience categories.
   - The code below keeps its original variable name `experience` (= whole appliance). Read "experience good" in this design as "whole appliance, with some experience attributes".
@@ -117,10 +117,10 @@ Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib,
 - **Fixed 14 Dec (Li, `a97ac2f`).** Table 9c had wrongly exponentiated the CI of the dispersion parameter alpha. It is now reported on its raw scale.
 - `ai_check/`:
   - The AI rater's labels (Claude, blind to the rating) and the prompt used.
-  - Stage-2 reasons for three reviews, drafted by Claude for the team to confirm.
+  - Claude drafted explanations for three rating–text mismatches, which Wenyi Ma manually reviewed and confirmed against the original review content.
   - The 200 input texts are not stored in the repository; they are rebuilt from the pilot files.
 
 ## Team
-Group 16: Sun Yisheng, Li Shuangjun, Ma Wenyi, Amanda Elizabeth (surname to be confirmed), Prachi Mawandia.
+Group 16: Sun Yisheng, Li Shuangjun, Ma Wenyi, Amanda Trimbovetchi-Manrakhan, Prachi Mawandia.
 
 AI use: generative AI (Claude) helped write and test this code; all outputs were run and checked by the team. See the AI-use statement in the report appendix.
