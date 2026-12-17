@@ -1,4 +1,4 @@
-<img width="3024" height="1898" alt="image" src="https://github.com/user-attachments/assets/27a16e89-ff81-4a12-9f15-4a8b0813eb1b" /># BU7154 Group 16 code — What makes an Amazon review helpful?
+# BU7154 Group 16 code — What makes an Amazon review helpful?
 
 Code and execution evidence for the BU7154 (Foundations of Business Analytics) group project, Trinity Business School, 2026/27.
 
@@ -90,9 +90,10 @@ Put the input files in `data/raw/` (not on GitHub):
 - `Warriner_VAD_Lexicon.xlsx`, the course copy of Warriner et al. (2013).
 
 ```bash
-python run_all.py --full   # steps 02–11: re-sample, clean, analyse (a few minutes)
-python run_all.py          # steps 05–11 only, from data/cleaned/Group16_features.csv
+python run_all.py --full   # Steps 02–15, including sampling, cleaning and analysis
+python run_all.py          # Steps 05–15, using the existing cleaned dataset
 ```
+Step 11 additionally requires the manually completed `data/type_coding.csv` file or the original pilot samples to generate the coding template.
 
 Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib, vaderSentiment.
 
@@ -124,4 +125,4 @@ Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib,
 ## Team
 Group 16: Sun Yisheng, Li Shuangjun, Ma Wenyi, Amanda Trimbovetchi-Manrakhan, Prachi Mawandia.
 
-AI use: generative AI (Claude) helped write and test this code; all outputs were run and checked by the team. See the AI-use statement in the report appendix.
+**AI use:** Claude assisted with code development and testing. ChatGPT supported code interpretation, statistical interpretation and the review of ambiguous text-validation cases. The team ran the analyses and checked the outputs. Further details are provided in Appendix D of the report.
