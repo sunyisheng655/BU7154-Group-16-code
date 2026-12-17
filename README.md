@@ -3,14 +3,14 @@
 Code and execution evidence for the BU7154 (Foundations of Business Analytics) group project, Trinity Business School, 2026/27.
 
 **Question.** Which reviews will shoppers find helpful *before* the reviews have any votes, and does this depend on product type and rating extremity?
-**Data.** Amazon Reviews 2023 (McAuley Lab, UC San Diego), category *Appliances*. Four sub-categories: two search goods and two experience goods (Nelson, 1970). The second pair was added on 13 Dec 2026 to test whether search/experience differences replicate:
+**Data.** Amazon Reviews 2023 (McAuley Lab, UC San Diego). The main analysis compares Appliances (search goods) and Musical Instruments (experience goods). A supplementary analysis examines variation within Appliances across four sub-categories:
 
-| Sub-category (metadata leaf) | Product type | Reviews in frame | Sample | After cleaning |
+| Sub-category | Product group | Reviews in frame | Sample | After cleaning |
 |---|---|---:|---:|---:|
-| Refrigerator Parts & Accessories > **Water Filters** | search good | 328,861 | 20,000 | 19,350 |
-| Refrigerators, Freezers & Ice Makers > **Ice Makers** | experience good | 105,100 | 20,000 | 19,896 |
-| Dryer Parts & Accessories > Replacement Parts (**Dryer Parts**) | search good | 272,509 | 20,000 | 18,259 |
-| Washers & Dryers > **Portable Washers** | experience good | 53,608 | 20,000 | 19,406 |
+| Water Filters | Replacement parts | 328,861 | 20,000 | 19,350 |
+| Ice Makers | Whole appliances | 105,100 | 20,000 | 19,896 |
+| Dryer Parts | Replacement parts | 272,509 | 20,000 | 18,259 |
+| Portable Washers | Whole appliances | 53,608 | 20,000 | 19,406 |
 
 Seed **`BU7154G16`**. Sampling is reproducible: re-running step 02 gives byte-identical files (SHA-256 prefixes: Water Filters `4e47748a415566c3`, Ice Makers `c6be3335dc47773d`, Dryer Parts `6e36a7eaa586fc67`, Portable Washers `535197a8ffea693a`). Each sub-category has its own random-number stream, so adding the second pair left the first two samples unchanged.
 
@@ -103,7 +103,7 @@ Tested with Python 3.12, pandas 3.1, statsmodels 0.15, scikit-learn, matplotlib,
 ## Interpretation notes
 - The models describe **associations**, not causal effects. Helpful votes also depend on exposure, which is not observed.
 - `age_years` is a historical exposure control. It is not available for a newly posted review.
-- The sub-categories also differ in price (median about $22–25 for the two search goods vs $87–170 for the two experience goods), review length and review age. A sub-category difference is therefore not *only* a search/experience difference. This is why the pooled models use sub-category fixed effects and report each pair separately.
+- The sub-categories also differ in price, review length and review age. These differences may reflect individual product characteristics within Appliances. The pooled models therefore include sub-category fixed effects and examine each pair separately.
 - A rating–text "contradiction" can be a wrong star click, sarcasm, a complaint about delivery, or a mixed review. It is not evidence of dishonesty. VADER flags many more contradictions than the AI rater confirms (Table 13).
 - **Ice Makers ZINB is not identified.**
   - The inflation part collapses to the boundary: the estimated structural-zero probability is about 0, and the log-likelihood equals NB.
