@@ -31,9 +31,12 @@ The notebook was re-run locally from the raw category files with seed `BU7154G16
 - the missing-value, Poisson vs NB and data-cleaning checks;
 - the correlations and VIF.
 
-**Report verification:** We performed 73 checks against the report draft (see `results/report_number_check.csv`). Of these, 68 matched directly and five required further clarification. Three discrepancies arose from differences in counting definitions, while two resulted from comparing numerical BIC increases with the text condition "> 0". These differences do not affect the main findings.
-- "653 matches of *fun*" counts word occurrences; 505 reviews contain the word.
-- "17 and 23 pilot reviews contain HTML codes": 15 and 21 of these are `<br>` line breaks, and 2 and 2 are character codes such as `&#34;`.
+**Report verification:** all 73 numbers quoted in the report draft that the notebook does not print were recomputed, and all match (`results/report_number_check.csv`, updated 18 Dec 2026; five extra rows are for reference only). Counting definitions used:
+- "653 matches of *fun*" counts word occurrences in Musical Instruments reviews (505 reviews contain the word).
+- "17 and 23 pilot reviews contain HTML codes" counts reviews with any HTML: 15 and 21 have `<br>` line breaks and 2 in each file have character codes such as `&#34;`.
+- "Raised BIC" for the text variables without the video flag: BIC rises by 54.8 (Appliances) and 46.5 (Musical Instruments).
+
+An earlier version of the check script (16 Dec) used different definitions for these items and flagged five rows; the report numbers themselves were correct.
 
 **One display issue in the saved notebook:** the Cell 8 output line "Reviews per group verified: {1: 18415, 0: 1585} has_image: {0: 18921, 1: 1079}" comes from an earlier Musical Instruments run. The current Appliances run prints {1: 19176, 0: 824} and {0: 19261, 1: 739}. The report quotes the Appliances numbers correctly.
 

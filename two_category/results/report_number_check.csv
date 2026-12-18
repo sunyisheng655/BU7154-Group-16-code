@@ -61,14 +61,19 @@ App A,max words,Musical_Instruments,2927,2927,True
 5.6,1-2 stars with VADER >= 0.5 %,Musical_Instruments,2.4,2.4,True
 4.2,any Voss scale word %,Appliances,2.5,2.5,True
 4.2,any Voss scale word %,Musical_Instruments,6.0,6.0,True
-App A,'fun' matches in MI (reviews containing 'fun'),Musical_Instruments,653,505,False
+App A,'fun' occurrences in MI,Musical_Instruments,653,653,True
+App A,"MI reviews containing 'fun' (for reference, not quoted)",Musical_Instruments,505,505,True
 App A,pilot reviews with <= 3 words,Appliances,19,19,True
 App A,pilot reviews with a video,Appliances,3,3,True
-App A,pilot reviews with HTML codes,Appliances,17,2,False
+App A,pilot reviews with HTML (<br> or character codes),Appliances,17,17,True
+App A,  of which character codes such as &#34;,Appliances,2,2,True
 App A,pilot reviews with <= 3 words,Musical_Instruments,24,24,True
 App A,pilot reviews with a video,Musical_Instruments,2,2,True
-App A,pilot reviews with HTML codes,Musical_Instruments,23,2,False
+App A,pilot reviews with HTML (<br> or character codes),Musical_Instruments,23,23,True
+App A,  of which character codes such as &#34;,Musical_Instruments,2,2,True
 5.5,"AIC change, text vars without video",Appliances,-0.5,-0.5,True
-5.5,"BIC change, text vars without video (report: 'raised BIC')",Appliances,> 0,54.8,False
+5.5,BIC raised by text vars without video (report: yes),Appliances,yes,yes,True
+5.5,  BIC change (for reference),Appliances,54.8,54.8,True
 5.5,"AIC change, text vars without video",Musical_Instruments,-8.8,-8.8,True
-5.5,"BIC change, text vars without video (report: 'raised BIC')",Musical_Instruments,> 0,46.5,False
+5.5,BIC raised by text vars without video (report: yes),Musical_Instruments,yes,yes,True
+5.5,  BIC change (for reference),Musical_Instruments,46.5,46.5,True

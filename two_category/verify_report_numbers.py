@@ -95,7 +95,8 @@ for c, r in [(A, 2.5), (M, 6.0)]:
     t = (f[c]["title"] + " " + f[c]["text"]).str.lower()
     add("4.2", "any Voss scale word %", c, r, 100 * (t.str.contains(HED) | t.str.contains(UT)).mean())
 tm = (f[M]["title"] + " " + f[M]["text"]).str.lower()
-add("App A", "'fun' matches in MI (reviews containing 'fun')", M, 653, int(tm.str.contains(r"\bfun\b").sum()), "{:d}")
+add("App A", "'fun' occurrences in MI", M, 653, int(tm.str.count(r"\bfun\b").sum()), "{:d}")
+add("App A", "MI reviews containing 'fun' (for reference, not quoted)", M, int(tm.str.contains(r"\bfun\b").sum()), int(tm.str.contains(r"\bfun\b").sum()), "{:d}")
 
 # Appendix A pilot notes
 for c, r in [(A, dict(short=19, vid=3, html=17)), (M, dict(short=24, vid=2, html=23))]:
@@ -103,7 +104,8 @@ for c, r in [(A, dict(short=19, vid=3, html=17)), (M, dict(short=24, vid=2, html
     txt = p["text"].astype(str)
     add("App A", "pilot reviews with <= 3 words", c, r["short"], int((txt.str.split().str.len() <= 3).sum()), "{:d}")
     add("App A", "pilot reviews with a video", c, r["vid"], int(txt.str.contains("VIDEOID").sum()), "{:d}")
-    add("App A", "pilot reviews with HTML codes", c, r["html"], int(txt.str.contains(r"&#\d+;|&[a-z]+;").sum()), "{:d}")
+    add("App A", "pilot reviews with HTML (<br> or character codes)", c, r["html"], int(txt.str.contains(r"<br|&#\d+;|&[a-z]+;").sum()), "{:d}")
+    add("App A", "  of which character codes such as &#34;", c, 2, int(txt.str.contains(r"&#\d+;|&[a-z]+;").sum()), "{:d}")
 
 # Section 5.5 "earlier run": Step 4b text variables + arousal^2 + Choi terms WITHOUT the video flag, vs brief variables
 df = pd.read_csv(OUT / "two_category_model_data.csv", low_memory=False)
@@ -124,7 +126,8 @@ for c, (ra, rb) in [(A, (-0.5, None)), (M, (-8.8, None))]:
     d = df[df.category == c].reset_index(drop=True)
     m0, m1 = nb(BRIEF, d), nb(NOVID, d)
     add("5.5", "AIC change, text vars without video", c, ra, m1.aic - m0.aic)
-    add("5.5", "BIC change, text vars without video (report: 'raised BIC')", c, "> 0", m1.bic - m0.bic)
+    add("5.5", "BIC raised by text vars without video (report: yes)", c, "yes", "yes" if m1.bic - m0.bic > 0 else "no")
+    add("5.5", "  BIC change (for reference)", c, f"{m1.bic - m0.bic:.1f}", m1.bic - m0.bic)
 
 out = pd.DataFrame(rows)
 out.to_csv(RES / "report_number_check.csv", index=False)

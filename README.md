@@ -13,7 +13,7 @@ Which features of a newly posted review help predict whether shoppers will find 
 
 **Main comparison.** The main models compare 20,000 Appliances reviews with 20,000 Musical Instruments reviews. The separate [data-cleaning robustness check](two_category/results/step6_cleaning_log.csv) retains 19,881 and 19,867 reviews respectively. The main analysis treats Appliances as search goods and Musical Instruments as experience goods (Choi, 2022, Table B1). Each type is represented by one category, so observed differences may also reflect characteristics of those specific categories.
 
-The team reproduced the model results. Of the [73 automated checks against the report draft](two_category/results/report_number_check.csv), 68 matched directly. Three required clarification of counting definitions and two compared a numerical increase in BIC with the condition `> 0`. The [verification notes](two_category/README.md#reproduction-check-16-dec-2026) explain the differences.
+The team reproduced the model results. All [73 numbers the report quotes](two_category/results/report_number_check.csv) that the notebook does not print were recomputed and match (the file also has five reference rows). The [verification notes](two_category/README.md#reproduction-check-16-dec-2026) give the counting definitions.
 
 ## Supplementary analysis within Appliances
 
